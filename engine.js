@@ -3,7 +3,7 @@ export const AGENTS=[
 {id:'risk',name:'Risk',role:'Drawdown guard',color:'#ea580c',icon:'shield'},
 {id:'liquidity',name:'Liquidity',role:'Exit depth',color:'#0284c7',icon:'waves'},
 {id:'compliance',name:'Compliance',role:'Policy check',color:'#c026d3',icon:'scale'},
-{id:'executor',name:'Executor',role:'Trade routing',color:'#059669',icon:'bolt'}];
+{id:'executor',name:'Executor',role:'Tranche staging',color:'#059669',icon:'bolt'}];
 export const POOLS=[
 {name:'Stable reserve',apy:4.2,risk:1,liquidity:98,chain:'Base'},
 {name:'Treasury bills',apy:5.1,risk:1.4,liquidity:94,chain:'Ethereum'},
@@ -29,7 +29,7 @@ export function council(amount,risk,goal){
  {agent:'risk',vote:a.riskScore<=risk+1.2?'approve':'revise',text:`Portfolio risk ${a.riskScore}/10 against mandate ${risk}/10. Stress loss cap stays inside the guardrail.`},
  {agent:'liquidity',vote:a.liquidity>=80?'approve':'revise',text:`Exit depth ${a.liquidity}/100. ${a.rows[0].pct+a.rows[1].pct}% can move first in a fast unwind.`},
  {agent:'compliance',vote:'approve',text:`Policy pass. Per pool cap, chain spread and signer threshold all satisfy the mandate.`},
- {agent:'executor',vote:'approve',text:`Route ready in ${a.rows.length} tranches. Human signer confirms before any funds move.`}];
+ {agent:'executor',vote:'approve',text:`${a.rows.length} tranches staged for signer review. Executor stages, the human signer approves before any funds move.`}];
 }
 export function stress(amount,risk,goal,shock=30){
  const a=allocate(amount,risk,goal);
@@ -43,10 +43,10 @@ export function receipt(amount,risk,goal){
 }
 
 export const CHAINS=[
-{id:1,name:'Ethereum',hex:'0x1',color:'#627eea',rpc:'https://cloudflare-eth.com',explorer:'https://etherscan.io'},
-{id:8453,name:'Base',hex:'0x2105',color:'#0052ff',rpc:'https://mainnet.base.org',explorer:'https://basescan.org'},
-{id:42161,name:'Arbitrum',hex:'0xa4b1',color:'#28a0f0',rpc:'https://arb1.arbitrum.io/rpc',explorer:'https://arbiscan.io'},
-{id:137,name:'Polygon',hex:'0x89',color:'#8247e5',rpc:'https://polygon-rpc.com',explorer:'https://polygonscan.com'}];
+{id:1,name:'Ethereum',hex:'0x1',color:'#627eea',rpc:'https://cloudflare-eth.com',explorer:'https://etherscan.io',explorerBlocks:'https://etherscan.io/blocks',rpcLabel:'cloudflare-eth.com'},
+{id:8453,name:'Base',hex:'0x2105',color:'#0052ff',rpc:'https://mainnet.base.org',explorer:'https://basescan.org',explorerBlocks:'https://basescan.org/blocks',rpcLabel:'mainnet.base.org'},
+{id:42161,name:'Arbitrum',hex:'0xa4b1',color:'#28a0f0',rpc:'https://arb1.arbitrum.io/rpc',explorer:'https://arbiscan.io',explorerBlocks:'https://arbiscan.io/blocks',rpcLabel:'arb1.arbitrum.io/rpc'},
+{id:137,name:'Polygon',hex:'0x89',color:'#8247e5',rpc:'https://polygon-bor-rpc.publicnode.com',explorer:'https://polygonscan.com',explorerBlocks:'https://polygonscan.com/blocks',rpcLabel:'polygon-bor-rpc.publicnode.com'}];
 export function projection(amount,apy,months=12,dca=0){
  const r=apy/100/12;let bal=amount;const pts=[Math.round(bal)];
  for(let m=1;m<=months;m++){bal=bal*(1+r)+dca;pts.push(Math.round(bal))}
@@ -85,7 +85,7 @@ export function drift(rows,move=18){
 export function safeProposal(id,rows,threshold=3,signers=5){
  return{
   type:'QuorumVault multisig proposal',receipt:id,threshold:`${threshold} of ${signers}`,
-  transactions:rows.map(r=>({action:'Allocate',sleeve:r.name,chain:r.chain,weightPct:r.pct,valueUsd:r.value,note:'Signer confirms exact tranche before execution'})),
+  transactions:rows.map(r=>({action:'Stage allocation',sleeve:r.name,chain:r.chain,weightPct:r.pct,valueUsd:r.value,note:'Executor stages this tranche. Human signer approves the exact tranche before funds move'})),
   guardrails:['Quorum 4 of 5 agents','Human signer gate','Per pool cap checked','Liquidity floor checked']
  };
 }
@@ -134,4 +134,65 @@ export function redTeam(amount=25000,risk=4,goal='balanced'){
   {attack:'Runaway loop',detail:'Executor retries staging every second.',control:'Kill switch halts staging and council run in one tap.',verdict:'halted'},
   {attack:'Signer unavailable',detail:'No signer responds before the window closes.',control:'Plan stays staged and sealed. Nothing moves unsigned.',verdict:'waiting'}]
   .map(x=>({...x,policyScore:pol.score}));
+}
+
+export const SCOPE={
+ label:'Signer rehearsal release',
+ liveNow:['RainbowKit wallet connection through wallet app links and browser wallets','Public RPC block and gas reads on Ethereum, Base, Arbitrum and Polygon','Wallet balances, network switching and receipt message signing'],
+ modelled:['Treasury sleeves, target APY, stress loss and twelve month projection use the mandate model in engine.js','Executor stages tranches and a multisig proposal file for signer review'],
+ testnetNext:['Sepolia and Base Sepolia rehearsal with Safe test proposals','Transaction simulation checked against the sealed receipt before signer approval','Approved pool connections after testnet rehearsal passes policy checks'],
+ signerRule:'Executor stages. The human signer approves. Funds move only after that approval.'};
+export function proofLinks(blocks={}){
+ return CHAINS.map(c=>({chain:c.name,chainId:c.id,explorer:c.explorer,explorerBlocks:c.explorerBlocks,
+  rpc:c.rpc,rpcLabel:c.rpcLabel,
+  block:blocks[c.id]||null,
+  blockUrl:blocks[c.id]?c.explorer+'/block/'+blocks[c.id]:c.explorerBlocks}));
+}
+export function threatModel(){
+ return[
+  {asset:'Signer authority',threat:'An agent or injected pool note tries to bypass quorum or signer approval.',control:'Policy as code checks quorum and the human signer gate outside agent text. Executor stages only, the signer approves.',signal:'Policy score, trace step 5 and trace step 7'},
+  {asset:'Treasury concentration',threat:'A high yield sleeve attracts an outsized weight.',control:'Sleeve cap 40%, chain cap 55% and risk band checks bind before staging.',signal:'Policy checks and chain exposure'},
+  {asset:'Exit liquidity',threat:'Liquidity thins while the treasury needs to unwind.',control:'Liquidity floor 75/100, exit ladder fastest first and stress shock in every mandate.',signal:'Liquidity vote, stress result and exit ladder'},
+  {asset:'Chain availability',threat:'A chain RPC stalls or a network stops producing blocks.',control:'Four chain spread, public RPC status with explorer block links and automatic retry states.',signal:'Chain cards and verifiable chain proof'},
+  {asset:'Runaway automation',threat:'Executor retries staging in a loop.',control:'Kill switch halts council run and staging in one tap while the trace stays readable.',signal:'Kill switch state in policy checks'},
+  {asset:'Signer availability',threat:'No signer responds inside the decision window.',control:'The plan stays staged and sealed. Nothing moves unsigned and the receipt can be rechecked later.',signal:'Waiting signer step in the agent trace'},
+  {asset:'Receipt integrity',threat:'Weights or votes change after the council decides.',control:'Receipt id binds mandate, votes, weights and policy score, and the signer signs that receipt.',signal:'Receipt id, JSON export and wallet signature'}];
+}
+
+/* Live prices: plain price cards for market context. Spot price, change and
+   24 hour range only. Three public feeds, first healthy answer wins. */
+export const PRICE_ASSETS=[
+{symbol:'BTC',name:'Bitcoin',color:'#f7931a',gecko:'bitcoin',kraken:'XXBTZUSD',binance:'BTCUSDT'},
+{symbol:'ETH',name:'Ethereum',color:'#627eea',gecko:'ethereum',kraken:'XETHZUSD',binance:'ETHUSDT'},
+{symbol:'SOL',name:'Solana',color:'#9945ff',gecko:'solana',kraken:'SOLUSD',binance:'SOLUSDT'},
+{symbol:'BNB',name:'BNB Chain',color:'#d9a400',gecko:'binancecoin',kraken:'BNBUSD',binance:'BNBUSDT'},
+{symbol:'XRP',name:'XRP',color:'#4b5563',gecko:'ripple',kraken:'XXRPZUSD',binance:'XRPUSDT'},
+{symbol:'ADA',name:'Cardano',color:'#2f6bff',gecko:'cardano',kraken:'ADAUSD',binance:'ADAUSDT'},
+{symbol:'DOGE',name:'Dogecoin',color:'#b08d2e',gecko:'dogecoin',kraken:'XDGUSD',binance:'DOGEUSDT'},
+{symbol:'LINK',name:'Chainlink',color:'#2a5ada',gecko:'chainlink',kraken:'LINKUSD',binance:'LINKUSDT'}];
+const num=v=>{const n=parseFloat(v);return Number.isFinite(n)?n:null};
+const priceRow=(asset,price,change,high,low)=>price>0?{symbol:asset.symbol,name:asset.name,color:asset.color,price,change24h:num(change),high24h:num(high),low24h:num(low)}:null;
+export function parseCoinGeckoPrices(data={}){
+ return PRICE_ASSETS.map(a=>{const d=data[a.gecko]||{};return priceRow(a,num(d.usd),d.usd_24h_change,null,null)}).filter(Boolean);
+}
+export function parseKrakenPrices(data={}){
+ const r=data.result||{};
+ return PRICE_ASSETS.map(a=>{const d=r[a.kraken];if(!d)return null;
+  const price=num(d.c&&d.c[0]),open=num(d.o);
+  const change=price&&open?((price-open)/open)*100:null;
+  return priceRow(a,price,change,d.h&&d.h[1],d.l&&d.l[1])}).filter(Boolean);
+}
+export function parseBinancePrices(data=[]){
+ const bySymbol={};(Array.isArray(data)?data:[]).forEach(d=>{bySymbol[d.symbol]=d});
+ return PRICE_ASSETS.map(a=>{const d=bySymbol[a.binance];if(!d)return null;
+  return priceRow(a,num(d.lastPrice),d.priceChangePercent,d.highPrice,d.lowPrice)}).filter(Boolean);
+}
+export function formatPrice(v){
+ if(!(v>0))return '—';
+ const dp=v>=10?2:v>=1?3:4;
+ return '$'+v.toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+}
+export function formatChange(v){
+ if(v===null||v===undefined||!Number.isFinite(v))return '—';
+ return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2)+'%';
 }

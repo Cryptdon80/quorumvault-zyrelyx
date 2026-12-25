@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import{AGENTS,CHAINS,allocate,council,stress,receipt,projection,scenarios,chainExposure,exitLadder,compareGoals,drift,safeProposal,evaluatePolicy,agentTrace,redTeam}from'./engine.js';
+import{AGENTS,CHAINS,allocate,council,stress,receipt,projection,scenarios,chainExposure,exitLadder,compareGoals,drift,safeProposal,evaluatePolicy,agentTrace,redTeam,proofLinks,threatModel,SCOPE,PRICE_ASSETS,parseCoinGeckoPrices,parseKrakenPrices,parseBinancePrices,formatPrice,formatChange}from'./engine.js';
 let n=0;const t=(name,fn)=>{fn();n++;console.log('ok',name)};
 t('five agents',()=>assert.equal(AGENTS.length,5));
 t('allocation sums 100',()=>assert.equal(allocate(25000,4,'balanced').rows.reduce((s,r)=>s+r.pct,0),100));
@@ -23,4 +23,16 @@ t('kill switch halts',()=>assert.equal(evaluatePolicy(25000,4,'balanced',{killSw
 t('trace eight steps signer waiting',()=>{const x=agentTrace(25000,4,'balanced');assert.equal(x.steps.length,8);assert.equal(x.steps[6].status,'waiting')});
 t('red team six attacks',()=>assert.equal(redTeam(25000,4,'balanced').length,6));
 t('injection blocked',()=>assert.equal(redTeam(25000,4,'balanced')[3].verdict,'blocked'));
+t('executor stages signer approves',()=>{const e=AGENTS.find(a=>a.id==='executor');assert.equal(e.role,'Tranche staging');const v=council(25000,4,'balanced').find(x=>x.agent==='executor');assert.match(v.text,/Executor stages, the human signer approves/)});
+t('proof links four chains explorer and rpc',()=>{const x=proofLinks({1:19000000});assert.equal(x.length,4);x.forEach(c=>{assert.match(c.explorerBlocks,/^https:\/\//);assert.match(c.rpc,/^https:\/\//)});assert.equal(x[0].blockUrl,'https://etherscan.io/block/19000000');assert.equal(x[1].explorerBlocks,'https://basescan.org/blocks');assert.equal(x[2].explorerBlocks,'https://arbiscan.io/blocks');assert.equal(x[3].explorerBlocks,'https://polygonscan.com/blocks')});
+t('threat model seven with controls',()=>{const x=threatModel();assert.equal(x.length,7);x.forEach(r=>{assert.ok(r.asset&&r.threat&&r.control&&r.signal)})});
+t('scope labels rehearsal and testnet next',()=>{assert.match(SCOPE.label,/rehearsal/);assert.ok(SCOPE.liveNow.length>=3);assert.ok(SCOPE.modelled.length>=2);assert.match(SCOPE.testnetNext.join(' '),/Sepolia/);assert.match(SCOPE.signerRule,/Executor stages\. The human signer approves/)});
+t('safe proposal signer approval wording',()=>{const x=safeProposal('QV-1',allocate(25000,4,'balanced').rows,3,5);assert.match(x.transactions[0].note,/Human signer approves/);assert.equal(x.transactions[0].action,'Stage allocation')});
+
+t('eight price assets btc to link',()=>assert.deepEqual(PRICE_ASSETS.map(a=>a.symbol),['BTC','ETH','SOL','BNB','XRP','ADA','DOGE','LINK']));
+t('coingecko prices parse',()=>{const x=parseCoinGeckoPrices({bitcoin:{usd:90000,usd_24h_change:2.5},ethereum:{usd:3000,usd_24h_change:-1.25}});assert.equal(x.length,2);assert.equal(x[0].price,90000);assert.equal(x[0].change24h,2.5);assert.equal(x[1].change24h,-1.25)});
+t('kraken prices parse with range',()=>{const x=parseKrakenPrices({result:{XXBTZUSD:{c:['99000'],o:'90000',h:['95000','100000'],l:['89000','88000']}}});assert.equal(x.length,1);assert.equal(x[0].price,99000);assert.equal(x[0].change24h,10);assert.equal(x[0].high24h,100000);assert.equal(x[0].low24h,88000)});
+t('binance prices parse',()=>{const x=parseBinancePrices([{symbol:'SOLUSDT',lastPrice:'150.5',priceChangePercent:'3.2',highPrice:'155',lowPrice:'140'}]);assert.equal(x.length,1);assert.equal(x[0].symbol,'SOL');assert.equal(x[0].change24h,3.2)});
+t('bad price rows dropped',()=>{assert.equal(parseCoinGeckoPrices({bitcoin:{usd:0}}).length,0);assert.equal(parseKrakenPrices({result:{}}).length,0);assert.equal(parseBinancePrices('nope').length,0)});
+t('price and change formatting',()=>{assert.equal(formatPrice(49262.7),'$49,262.70');assert.equal(formatPrice(0.81203),'$0.8120');assert.equal(formatPrice(2.5),'$2.500');assert.equal(formatChange(1.234),'+1.23%');assert.equal(formatChange(-0.5),'−0.50%');assert.equal(formatChange(null),'—')});
 console.log(n+' tests passed');

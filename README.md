@@ -20,13 +20,13 @@ Then visit `http://localhost:8080`.
 node test.mjs
 ```
 
-22 tests cover allocation, council, stress, receipt, projection, scenarios, chain exposure, exit ladder, goal compare, drift and multisig proposal.
+33 tests cover allocation, council, stress, receipt, projection, scenarios, chain exposure, exit ladder, goal compare, drift and multisig proposal.
 
 ## Architecture
 
 - `engine.js` pure allocation, council, stress, receipt, projection, scenario, drift, exit ladder and proposal logic.
 - `index.html` light first design with dark switch, liquid glass bottom dock where each item opens its own page (Home, Agents, Council centre action, Analyze, Proof) with hash routing, new gradient quorum logo, animated chain network canvas, flow map from chains through agents to signer, a rotating 3D quorum vault cube with one face per agent plus the signer, public RPC block heights, pool explorer, treasury projection and proof tools.
-- `wallet.js` is a real RainbowKit plus wagmi wallet island (React, loaded through an import map). Header Connect opens the connect modal: wallet app links open QuorumVault inside MetaMask, Coinbase Wallet or Trust Wallet for approval on any phone browser, a scan code pairs a phone wallet from a computer, and RainbowKit handles browser wallets. Connected state shows a green dot, network, balance and short address in the header, hero card and wallet panel. The Balances panel on the Analyze page loads native balance plus USDC, USDT, DAI and wrapped ETH on Ethereum, Base, Arbitrum and Polygon in real time. Account and chain changes update everywhere. Network switching, receipt signing and disconnect run through wagmi. WalletConnect QR wallets run through the same RainbowKit modal with the project configuration in `wallet.js`.
+- `wallet.js` is a real RainbowKit plus wagmi wallet island (React, loaded through an import map). Header Connect opens the connect modal: wallet app links open QuorumVault inside MetaMask, Coinbase Wallet or Trust Wallet for approval on any phone browser, a scan code opens QuorumVault in MetaMask from a computer, and RainbowKit handles browser wallets. Connected state shows a green dot, network, balance and short address in the header, hero card and wallet panel. The Balances panel on the Analyze page loads native balance plus USDC, USDT, DAI and wrapped ETH on Ethereum, Base, Arbitrum and Polygon in real time. Account and chain changes update everywhere. Network switching, receipt signing and disconnect run through wagmi. Wallet app links, the MetaMask scan code and RainbowKit browser wallets work in this release. WalletConnect relay QR activates when a Reown project ID is configured in `wallet.js`.
 - Chain blocks and gas come from public RPC endpoints for Ethereum, Base, Arbitrum and Polygon, with automatic retry states.
 
 ## Features
@@ -35,9 +35,13 @@ Treasury presets, mandate tuning, agent confidence meters, council debate, alloc
 
 ## Proof and roadmap
 
-Proof today: mandate to allocation flow, five agent votes with reasons, quorum count, stress model, sealed receipt, wallet connection with real time balance and chain, receipt signing, network switching, public RPC blocks, projection, exit ladder, exports, tested engine.
+Release scope, signer rehearsal: live wallet connection, public RPC block and gas reads, balances, network switching and receipt message signing run today. Treasury sleeves, target APY, stress loss and projection run on the mandate model. Executor stages tranches and a multisig proposal file, and the human signer approves before funds move.
 
-Next release: approved pool integrations, multisig proposal submission from the receipt, transaction simulation before signature.
+Verifiable chain proof: the Proof page links each chain to its public explorer block list, explorer home and public RPC endpoint, and a loaded block height links to that block on the explorer. Ethereum https://etherscan.io/blocks with https://cloudflare-eth.com, Base https://basescan.org/blocks with https://mainnet.base.org, Arbitrum https://arbiscan.io/blocks with https://arb1.arbitrum.io/rpc, Polygon https://polygonscan.com/blocks with https://polygon-bor-rpc.publicnode.com.
+
+Threat model: seven threats on the Proof page covering signer authority, concentration, exit liquidity, chain availability, runaway automation, signer availability and receipt integrity, each with its control and inspectable signal.
+
+Next release: Sepolia and Base Sepolia testnet rehearsal with Safe test proposals and simulation checked against the sealed receipt, then approved pool connections after testnet policy checks pass.
 
 ## Submission
 
@@ -45,8 +49,15 @@ Zyrelyx Global AI Hackathon, deadline 31 Dec 2026 16:15 GMT+1. Live https://quor
 
 
 ## 25 Dec agent control room
-Agents page now carries autonomy modes (Observe, Propose, Stage for signer), policy as code with seven live checks and score, an eight step agent trace from intake to reconciliation with the human signer step waiting, a kill switch that halts council run and staging, trace JSON export, and a six attack red team eval (yield spike, liquidity freeze, chain outage, prompt injection, runaway loop, signer unavailable). Engine tests now 22.
+Agents page now carries autonomy modes (Observe, Propose, Stage for signer), policy as code with seven live checks and score, an eight step agent trace from intake to reconciliation with the human signer step waiting, a kill switch that halts council run and staging, trace JSON export, and a six attack red team eval (yield spike, liquidity freeze, chain outage, prompt injection, runaway loop, signer unavailable). Engine tests now 33.
 
 ## 25 Dec quorum vault 3D
 
 Home carries a rotating solid 3D quorum vault cube: Scout, Risk, Liquidity, Compliance and Executor on five faces, the human signer on the sixth, orbit rings and live mandate, quorum, target and receipt stats beside it. Tap an agent and the vault turns to that face. Wallet connection, balances, dock pages, control room and sealed receipt flow are unchanged.
+
+## 25 Dec review fix round
+Proof page now carries the signer rehearsal release scope (live wallet and chain reads, modelled sleeves, Sepolia and Base Sepolia testnet rehearsal next), verifiable explorer and public RPC proof links for Ethereum, Base, Arbitrum and Polygon with loaded block heights linking to the explorer block, and a seven item threat model with controls and inspectable signals. Executor wording is consistent everywhere: Executor stages, the human signer approves. Wallet app links, the MetaMask scan code and RainbowKit browser wallets work in this release, and WalletConnect relay QR activates when a Reown project ID is configured. Engine covered by 33 node tests.
+
+## 25 Dec live prices
+
+Home carries live price cards for BTC, ETH, SOL, BNB, XRP, ADA, DOGE and LINK beside the quorum vault. Each card shows spot price in USD, 24 hour change and, where the feed provides it, the 24 hour range. Prices refresh every 30 seconds with a manual refresh button, the feed name and update time stay visible, and cards keep their last values while a feed reconnects. CoinGecko is the first public feed, with Kraken then Binance as fallback. Engine covered by 33 node tests.
