@@ -45,9 +45,9 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
 .vcard b{display:block;font-size:20px;margin-top:5px;word-break:break-all}
 .agentchip{position:absolute;display:flex;gap:7px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-weight:750;font-size:13px;animation:bob 4s ease-in-out infinite;z-index:3;box-shadow:var(--shadow)}
 .agentchip svg{width:17px;height:17px}@keyframes bob{50%{transform:translateY(-9px)}}
-.ticker{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
-.tick{display:flex;gap:9px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;font-weight:750;font-size:14px}
-.tick span{color:var(--muted)} .up{color:#16a34a}.down{color:#dc2626}
+.trustrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.trust{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;font-weight:750;font-size:14px}
+.trust svg{width:17px;height:17px;color:var(--violet)}
 section{padding:64px 0 8px}h2{font-size:clamp(36px,5vw,56px);letter-spacing:-.04em;line-height:1.02;margin:0 0 14px}
 .sub{color:var(--muted);font-size:17px;line-height:1.62;max-width:780px}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:32px}
@@ -110,7 +110,6 @@ footer{padding:52px 0 10px;color:var(--muted)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:980px){.links{display:none}.hero,.console,.alloc,.proj{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.proof{grid-template-columns:1fr}.chaincards{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.nav{padding:8px}.brand b{font-size:15px}.wallet{padding:8px 10px!important;font-size:12.5px}.iconbtn{width:36px;height:36px}.grid,.chaincards{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.brand small{display:none}.brand b{font-size:15.5px}.logo{width:38px;height:38px}.iconbtn{width:38px;height:38px}.wallet{padding:11px 12px;font-size:14px}.wallet span{white-space:nowrap}.dock a{min-width:54px;padding:8px 9px}.dock .center{width:62px}.vrow{grid-template-columns:1fr}table{font-size:13px}th,td{padding:10px 6px}}
-.market{margin-top:18px}.mhead{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}.mtabs{display:flex;gap:7px;flex-wrap:wrap}.mtabs button{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:9px 13px;font-weight:850}.mtabs button.on{background:var(--ink);color:var(--bg)}.mgrid{display:grid;grid-template-columns:1.65fr .75fr;gap:16px;margin-top:18px}.mstat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.mstat div{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--card2)}.mstat small{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:10px;font-weight:850}.mstat b{display:block;margin-top:4px}#marketCanvas{width:100%;height:330px;display:block}.depthrow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}.depthbar{height:6px;border-radius:99px;background:rgba(120,130,200,.16);overflow:hidden;grid-column:1/-1}.depthbar i{display:block;height:100%}.livepill{color:#16a34a;font-weight:900}@media(max-width:900px){.mgrid{grid-template-columns:1fr}.mstat{grid-template-columns:1fr 1fr}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .qv-connected{display:flex;gap:7px;align-items:center}
 .qv-balances{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin-top:16px}
@@ -126,7 +125,6 @@ footer{padding:52px 0 10px;color:var(--muted)}
 @media(max-width:560px){.qv-chainbtn{display:none}}
 .control{margin-top:18px}.ctlgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.checkrow{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.checkrow small{color:var(--muted)}.pillok,.pillbad{font-weight:900;white-space:nowrap}.pillok{color:#16a34a}.pillbad{color:#dc2626}.tracestep{display:grid;grid-template-columns:34px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.tracestep i{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:900}.tracestep p{margin:3px 0 0;color:var(--muted);line-height:1.55}.killbtn{border:2px solid #dc2626;color:#dc2626;background:transparent;border-radius:999px;padding:12px 18px;font-weight:900}.killbtn.on{background:#dc2626;color:#fff}@media(max-width:900px){.ctlgrid{grid-template-columns:1fr}}
 
-#marketCanvas{background:linear-gradient(180deg,rgba(109,92,255,.07),rgba(20,184,166,.05));border:1px solid var(--line);border-radius:18px}
 .rkdot{width:18px;height:18px;border-radius:50%;flex:none;background:conic-gradient(#ff5f6d,#ffc371,#38ef7d,#11998e,#6d5cff,#ff5f6d);box-shadow:inset 0 0 0 3px rgba(255,255,255,.85)}
 .rkback{position:fixed;inset:0;background:rgba(8,10,40,.55);backdrop-filter:blur(6px);z-index:120;display:none;align-items:flex-end;justify-content:center;padding:14px}
 .rkback.on{display:flex}
@@ -137,27 +135,47 @@ footer{padding:52px 0 10px;color:var(--muted)}
 .rkw img{width:34px;height:34px;border-radius:9px}
 @media(min-width:640px){.rkback{align-items:center}}
 
-/* Dashboard price charts, reference style: dark portfolio panel, mint line, coin table */
-.dash{background:linear-gradient(160deg,#0a0f2b,#070a1e 55%,#0b1030);color:#eef2ff;border:1px solid rgba(150,160,255,.22);border-radius:26px;padding:22px;box-shadow:0 30px 70px rgba(10,14,60,.35);margin-top:18px}
-.dash .dtop{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
-.dash small.lab{color:#9aa6d8;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:850}
-.dash .dtotal{font-size:clamp(34px,6vw,52px);font-weight:950;letter-spacing:-.02em;line-height:1.05;margin:4px 0}
-.dash .dchg{font-weight:900}.dash .dchg.up{color:#3ddc97}.dash .dchg.down{color:#ff7a90}
-.dash .dchg span{color:#9aa6d8;font-weight:700}
-.dash .mtabs button{background:rgba(255,255,255,.06);border-color:rgba(170,180,255,.25);color:#cdd6ff}
-.dash .mtabs button.on{background:#eef2ff;color:#0a0f2b}
-.dash #marketCanvas{background:linear-gradient(180deg,rgba(61,220,151,.10),rgba(109,92,255,.06) 60%,transparent);border-color:rgba(150,160,255,.18);margin-top:14px}
-.dash .mstat div{background:rgba(255,255,255,.05);border-color:rgba(150,160,255,.18)}
-.dash .mstat small{color:#9aa6d8}.dash .mstat b{color:#fff}
-.dash .up{color:#3ddc97}.dash .down{color:#ff7a90}
-.cointable{margin-top:16px;border:1px solid rgba(150,160,255,.18);border-radius:18px;overflow:hidden}
-.cointable .chead,.cointable .crow{display:grid;grid-template-columns:34px 1.4fr 1fr .8fr 1fr;gap:10px;align-items:center;padding:12px 14px}
-.cointable .chead{background:rgba(255,255,255,.05);color:#9aa6d8;font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:850}
-.cointable .crow{border-top:1px solid rgba(150,160,255,.12);cursor:pointer;background:transparent;width:100%;text-align:left;color:#eef2ff;font:inherit}
-.cointable .crow:hover,.cointable .crow.on{background:rgba(109,92,255,.16)}
-.cointable .coinic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:950;font-size:12px;color:#0a0f2b}
-.cointable small{color:#9aa6d8;display:block}
-@media(max-width:560px){.dash{padding:16px}.cointable .chead,.cointable .crow{grid-template-columns:30px 1.2fr 1fr .9fr}.cointable .hideS{display:none}}
+/* Quorum vault 3D: rotating solid cube, one face per agent plus signer */
+.vault{margin-top:18px}
+.vaultgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:26px;align-items:stretch}
+.stage{position:relative;min-height:480px;border:1px solid var(--line);border-radius:32px;background:linear-gradient(160deg,#0a0f2b,#070a1e 55%,#0b1030);box-shadow:0 30px 70px rgba(10,14,60,.35);overflow:hidden;display:grid;place-items:center}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 340px at 50% 42%,rgba(109,92,255,.42),transparent 65%),radial-gradient(420px 300px at 82% 88%,rgba(0,194,168,.30),transparent 65%),radial-gradient(360px 260px at 12% 12%,rgba(255,110,199,.24),transparent 65%)}
+.ring{position:absolute;border:1.5px solid rgba(170,180,255,.35);border-radius:50%;pointer-events:none}
+.ring.r1{width:380px;height:380px;transform:rotateX(72deg);animation:ringspin 16s linear infinite}
+.ring.r2{width:460px;height:460px;transform:rotateX(72deg) rotateZ(24deg);border-color:rgba(0,194,168,.30);animation:ringspin 24s linear infinite reverse}
+@keyframes ringspin{to{transform:rotateX(72deg) rotateZ(360deg)}}
+.scene{position:relative;width:210px;height:210px;perspective:1100px;z-index:2}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-28deg);transition:transform 1.15s cubic-bezier(.22,.9,.28,1)}
+.cube.spin{animation:cubespin 22s linear infinite}
+@keyframes cubespin{from{transform:rotateX(-18deg) rotateY(-28deg)}to{transform:rotateX(-18deg) rotateY(332deg)}}
+.face{position:absolute;inset:0;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#fff;text-align:center;padding:18px;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 0 44px rgba(255,255,255,.18),inset 0 -26px 44px rgba(0,0,0,.28);backface-visibility:hidden}
+.face svg{width:46px;height:46px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.face b{font-size:23px;letter-spacing:-.01em}
+.face small{text-transform:uppercase;letter-spacing:.14em;font-size:10.5px;font-weight:850;opacity:.88}
+.face.front{background:linear-gradient(150deg,#7b6cff,#4a3fd6);transform:rotateY(0deg) translateZ(105px)}
+.face.right{background:linear-gradient(150deg,#2f7bff,#173f9e);transform:rotateY(90deg) translateZ(105px)}
+.face.back{background:linear-gradient(150deg,#00b39b,#046c5e);transform:rotateY(180deg) translateZ(105px)}
+.face.left{background:linear-gradient(150deg,#e0559f,#8e2a63);transform:rotateY(-90deg) translateZ(105px)}
+.face.top{background:linear-gradient(150deg,#ffb86b,#d97a1f);transform:rotateX(90deg) translateZ(105px)}
+.face.bottom{background:linear-gradient(150deg,#232a5e,#0d1233);transform:rotateX(-90deg) translateZ(105px)}
+.floor{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);width:300px;height:54px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,123,255,.5),transparent);filter:blur(8px)}
+.stagechip{position:absolute;z-index:3;display:flex;gap:7px;align-items:center;background:rgba(16,20,52,.82);border:1px solid rgba(170,180,255,.35);color:#eef2ff;border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px;backdrop-filter:blur(10px);animation:bob 4.5s ease-in-out infinite}
+.stagechip svg{width:16px;height:16px}
+.vaultside{display:flex;flex-direction:column;gap:14px}
+.agentpick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.agentpick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:18px;border:1px solid var(--line);background:var(--card2);font-weight:850;font-size:13.5px;transition:.25s}
+.agentpick button svg{width:24px;height:24px}
+.agentpick button:hover{transform:translateY(-3px)}
+.agentpick button.on{background:var(--grad);color:#fff;border:0;box-shadow:0 14px 30px rgba(47,123,255,.35)}
+.vaultdetail{flex:1}
+.vaultdetail h3{font-size:27px;margin:0 0 8px;letter-spacing:-.02em}
+.vaultdetail p{color:var(--muted);line-height:1.65;margin:0}
+.vaultstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.vaultstats div{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card);backdrop-filter:blur(12px)}
+.vaultstats small{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;font-weight:850}
+.vaultstats b{display:block;margin-top:5px;font-size:18px;word-break:break-all}
+@media(max-width:900px){.vaultgrid{grid-template-columns:1fr}.stage{min-height:430px}.vaultstats{grid-template-columns:1fr 1fr}.scene{width:180px;height:180px}.face.front{transform:rotateY(0deg) translateZ(90px)}.face.right{transform:rotateY(90deg) translateZ(90px)}.face.back{transform:rotateY(180deg) translateZ(90px)}.face.left{transform:rotateY(-90deg) translateZ(90px)}.face.top{transform:rotateX(90deg) translateZ(90px)}.face.bottom{transform:rotateX(-90deg) translateZ(90px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@rainbow-me/rainbowkit@2.2.11/dist/index.css">
 <script type="importmap">
@@ -186,7 +204,7 @@ footer{padding:52px 0 10px;color:var(--muted)}
 <h1>Five agents.<br>One treasury <em>decision.</em></h1>
 <p class="lede">Connect a real wallet, set a mandate, and watch Scout, Risk, Liquidity, Compliance and Executor debate across chains, vote with reasons, then seal a receipt your signer can sign. No silent bot moving money.</p>
 <div class="ctas"><a class="btn primary" href="#/mandate">Run the council</a><button class="btn" id="heroWallet">Connect with RainbowKit</button><a class="btn" href="#/analyze">See chains and balances</a></div>
-<div class="ticker" id="ticker" aria-label="Live market prices"></div>
+<div class="trustrow" aria-label="How QuorumVault decides"><span class="trust"><span data-icon="users"></span>Five specialist agents</span><span class="trust"><span data-icon="shield"></span>Policy checks before staging</span><span class="trust"><span data-icon="wallet"></span>Human signer signs</span></div>
 <div class="stats"><div class="stat"><b>5</b><span>specialist agents</span></div><div class="stat"><b>4 of 5</b><span>quorum to proceed</span></div><div class="stat"><b id="statBlock">Live</b><span>chain blocks streaming</span></div></div>
 </div>
 <div class="visual" aria-label="Animated Web3 treasury visualisation">
@@ -197,18 +215,37 @@ footer{padding:52px 0 10px;color:var(--muted)}
 <div class="vcard"><small>Council target</small><b id="vApy">7.4% APY</b><span id="vQuorum" style="color:var(--muted)">Quorum pending</span></div>
 </div></div></div>
 
-<section id="markets" class="market"><div class="mhead"><div><span class="eyebrow"><span class="dot"></span> Live market desk</span><h2 style="font-size:clamp(32px,4vw,48px);margin-top:14px">Dashboard.<br>Real price, real candles.</h2><p class="sub" id="marketStatus">Loading live exchange data.</p></div><div class="mtabs" id="assetTabs"><button data-sym="BTCUSDT">BTC</button><button data-sym="ETHUSDT" class="on">ETH</button><button data-sym="SOLUSDT">SOL</button><button data-sym="BNBUSDT">BNB</button></div></div>
-<div class="dash" aria-label="Portfolio dashboard with live price chart">
-<div class="dtop"><div><small class="lab">Total portfolio · treasury mandate</small><div class="dtotal" id="dashTotal">$25,000.00</div><div class="dchg" id="dashChange">Loading <span>vs 24 hours</span></div></div>
-<div><small class="lab" id="dashPair">ETH / USD</small><div class="mtabs" id="tfTabs" style="margin-top:8px"><button data-tf="15m">15m</button><button data-tf="1h" class="on">1H</button><button data-tf="4h">4H</button><button data-tf="1d">1D</button></div></div></div>
-<canvas id="marketCanvas" width="1000" height="520" aria-label="Live candlestick and price line chart"></canvas>
-<div class="mstat"><div><small>Last price</small><b id="mPrice">Loading</b></div><div><small>24h change</small><b id="mChange">Loading</b></div><div><small>24h high / low</small><b id="mRange">Loading</b></div><div><small>24h volume</small><b id="mVol">Loading</b></div></div>
-<div class="cointable" id="coinTable" aria-label="Coins selected, tap a coin to chart it"></div>
-<div class="mgrid"><div><h3 style="margin-top:0;color:#fff">Order book depth</h3><p style="color:#9aa6d8">Top bids and asks from the live book.</p><div id="depthBook"></div></div>
-<div><h3 style="margin-top:0;color:#fff">Agent market read</h3><p id="marketRead" style="color:#cdd6ff;line-height:1.62">Scout is reading trend, volatility and depth before the council votes.</p></div></div>
+<section id="vault" class="vault"><span class="eyebrow"><span class="dot"></span> The quorum vault</span><h2 style="font-size:clamp(32px,4vw,48px);margin-top:14px">One vault.<br>Six faces of proof.</h2><p class="sub">Every treasury decision turns through the same solid vault: five specialist agents on five faces, your signer on the sixth. Tap a face and the vault turns to it.</p>
+<div class="vaultgrid">
+<div class="stage" aria-label="Rotating 3D quorum vault cube, one face for each agent and the human signer">
+<div class="ring r1"></div><div class="ring r2"></div><div class="floor"></div>
+<div class="scene"><div class="cube spin" id="vaultCube">
+<div class="face front"><span data-icon="radar"></span><b>Scout</b><small>Yield discovery</small></div>
+<div class="face right"><span data-icon="shield"></span><b>Risk</b><small>Drawdown guard</small></div>
+<div class="face back"><span data-icon="waves"></span><b>Liquidity</b><small>Exit depth</small></div>
+<div class="face left"><span data-icon="scale"></span><b>Compliance</b><small>Policy checks</small></div>
+<div class="face top"><span data-icon="bolt"></span><b>Executor</b><small>Tranche staging</small></div>
+<div class="face bottom"><span data-icon="wallet"></span><b>Signer</b><small>Human approval</small></div>
+</div></div>
+<span class="stagechip" style="top:22px;left:20px"><span data-icon="users"></span>4 of 5 quorum</span>
+<span class="stagechip" style="top:22px;right:20px;animation-delay:.8s"><span data-icon="receipt"></span>Sealed receipt</span>
+<span class="stagechip" style="bottom:22px;left:20px;animation-delay:1.6s"><span data-icon="shield"></span>Kill switch armed</span>
+<span class="stagechip" style="bottom:22px;right:20px;animation-delay:2.4s"><span data-icon="globe"></span>Four chains</span>
+</div>
+<div class="vaultside">
+<div class="agentpick" id="agentPick" aria-label="Turn the vault to an agent face"></div>
+<div class="panel vaultdetail"><span class="vote" id="vaultRole">Yield discovery</span><h3 id="vaultName">Scout</h3><p id="vaultText">Finds yield sleeves and ranks them by mandate fit, not headline APY alone. Scout opens every council round, then the other faces turn in.</p>
+<div class="ctas"><a class="btn primary" href="#/mandate">Run the council</a><a class="btn" href="#/agents">Meet the agents</a></div></div>
+<div class="vaultstats">
+<div><small>Mandate</small><b id="vaultAmount">$25,000</b></div>
+<div><small>Quorum</small><b id="vaultQuorum">Pending</b></div>
+<div><small>Target</small><b id="vaultTarget">7.4% APY</b></div>
+<div><small>Receipt</small><b id="vaultReceipt">Sealing</b></div>
+</div>
+</div>
 </div></section>
 </div>
-<div class="page" data-page="agents"><div class="pagehead"><span class="eyebrow">Agents page</span></div><section id="agents"><h2>Every agent has one job.<br>Every vote has a reason.</h2><p class="sub">Specialists beat one general bot. Confidence moves with your mandate, risk and market prices.</p><div class="grid" id="agentGrid"></div></section>
+<div class="page" data-page="agents"><div class="pagehead"><span class="eyebrow">Agents page</span></div><section id="agents"><h2>Every agent has one job.<br>Every vote has a reason.</h2><p class="sub">Specialists beat one general bot. Confidence moves with your mandate and risk band.</p><div class="grid" id="agentGrid"></div></section>
 <section id="agentControl" class="control"><div class="panel"><span class="eyebrow"><span class="dot"></span> Agent control room</span><h2 style="font-size:clamp(32px,4vw,48px);margin-top:14px">Autonomy with<br>a hard boundary.</h2><p class="sub">Agents propose. Policy as code disposes. A person signs. Pick how far the council may go, watch every tool step in the trace, then try to break it in the red team eval.</p>
 <div class="ctas"><div class="seg" id="autonomy" style="flex:1 1 340px"><button data-auto="observe">Observe</button><button data-auto="propose" class="on">Propose</button><button data-auto="stage">Stage for signer</button></div><button class="killbtn" id="killBtn" aria-pressed="false">Kill switch</button><button class="btn" id="traceExport">Export agent trace</button></div>
 <p id="controlStatus" style="color:var(--muted);line-height:1.62"></p>
@@ -240,7 +277,7 @@ footer{padding:52px 0 10px;color:var(--muted)}
 <th><button data-sort="name">Sleeve</button></th><th><button data-sort="chain">Chain</button></th><th><button data-sort="apy">APY</button></th><th><button data-sort="risk">Risk</button></th><th><button data-sort="liquidity">Liquidity</button></th><th><button data-sort="pct">Weight</button></th>
 </tr></thead><tbody id="poolBody"></tbody></table></div></div></section>
 
-<section id="web3"><h2>Web3, visible.<br>Wallet, chains, flow.</h2><p class="sub">RainbowKit wallet connection with balances, account and chain change listening, live prices, public RPC block heights, one tap network switching, and a flow map from chains through agents to your vault.</p>
+<section id="web3"><h2>Web3, visible.<br>Wallet, chains, flow.</h2><p class="sub">RainbowKit wallet connection with balances, account and chain change listening, public RPC block heights, one tap network switching, and a flow map from chains through agents to your vault.</p>
 <div class="panel" style="margin-top:30px"><canvas id="flowCanvas" width="1100" height="560"></canvas></div>
 <div class="chaincards" id="chainCards"></div>
 <div class="panel" style="margin-top:18px"><h3 style="margin-top:0">Balances</h3><div id="rkBalances"><p class="qv-muted">Loading RainbowKit wallet and balances.</p><div class="ctas"><button class="btn primary" type="button" onclick="openConnect()">Connect with RainbowKit</button></div></div></div>
@@ -269,7 +306,7 @@ footer{padding:52px 0 10px;color:var(--muted)}
 
 <section id="roadmap"><h2>Built to become<br>the treasury desk.</h2><div class="proof">
 <div class="card"><span class="vote">Now</span><h3>Council plus wallet</h3><p>Mandate, debate, vote, live wallet, chain flow, projection, exit ladder and sealed receipt in one flow.</p></div>
-<div class="card"><span class="vote">Next</span><h3>Live pool feeds</h3><p>Onchain APY, depth and volatility streams feeding Scout and Liquidity in real time.</p></div>
+<div class="card"><span class="vote">Next</span><h3>Pool integrations</h3><p>Approved pool connections feeding Scout and Liquidity, checked by Compliance before any routing.</p></div>
 <div class="card"><span class="vote">Then</span><h3>Safe execution</h3><p>Multisig proposals generated from the receipt, with simulation before every signature.</p></div></div></section>
 </div>
 </div></main>
@@ -290,7 +327,7 @@ bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6Z"/>',
 home:'<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/>',
 users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.2-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 15c2.4.2 4 1.7 4.6 4"/>',
 sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
-chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+bars:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
 receipt:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2Z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
 wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v10a2 2 0 0 0 2 2h16v-9H5a2 2 0 0 1-2-2Z"/><circle cx="17" cy="15" r="1" fill="currentColor"/>',
 swap:'<path d="M4 7h13l-3.5-3.5M20 17H7l3.5 3.5"/>',
@@ -298,13 +335,13 @@ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4
 moon:'<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/>',
 globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>'};
 const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
-const NAV=[['home','Home','home'],['agents','Agents','users'],['mandate','Council','sliders'],['analyze','Analyze','chart'],['proof','Proof','receipt']];
+const NAV=[['home','Home','home'],['agents','Agents','users'],['mandate','Council','sliders'],['analyze','Analyze','bars'],['proof','Proof','receipt']];
 const PAGES=['home','agents','mandate','analyze','proof'];
 $('links').innerHTML=NAV.map(([id,t,i])=>`<a href="#/${id}" data-nav="${id}">${icon(i)}${t}</a>`).join('');
 $('dock').innerHTML=
 `<a href="#/home" data-nav="home">${icon('home')}Home</a><a href="#/agents" data-nav="agents">${icon('users')}Agents</a>`+
 `<button class="center" id="dockRun" aria-label="Open council page and convene council">${icon('swap')}</button>`+
-`<a href="#/analyze" data-nav="analyze">${icon('chart')}Analyze</a><a href="#/proof" data-nav="proof">${icon('receipt')}Proof</a>`;
+`<a href="#/analyze" data-nav="analyze">${icon('bars')}Analyze</a><a href="#/proof" data-nav="proof">${icon('receipt')}Proof</a>`;
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 
 /* Theme switch, light first */
@@ -312,9 +349,9 @@ const savedTheme=localStorage.getItem('qv-theme');
 if(savedTheme)document.documentElement.dataset.theme=savedTheme;
 function paintTheme(){$('themeBtn').innerHTML=icon(document.documentElement.dataset.theme==='dark'?'sun':'moon')}
 paintTheme();
-$('themeBtn').onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('qv-theme',next);paintTheme();drawAll();if(window.__qvMarketReady)loadMarket();toast(next==='dark'?'Dark mode on':'Light mode on')};
+$('themeBtn').onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('qv-theme',next);paintTheme();drawAll();toast(next==='dark'?'Dark mode on':'Light mode on')};
 
-const AGENT_TEXT={scout:'Finds yield sleeves and ranks them by mandate fit, not headline APY alone.',risk:'Blocks plans that breach drawdown, concentration or volatility guardrails.',liquidity:'Measures how fast the treasury can exit when markets turn.',compliance:'Checks pool caps, chain spread and signer policy before routing.',executor:'Builds tranches and prepares the multisig proposal for a human.'};
+const AGENT_TEXT={scout:'Finds yield sleeves and ranks them by mandate fit, not headline APY alone.',risk:'Blocks plans that breach drawdown, concentration or volatility guardrails.',liquidity:'Measures how fast the treasury can exit when conditions turn.',compliance:'Checks pool caps, chain spread and signer policy before routing.',executor:'Builds tranches and prepares the multisig proposal for a human.'};
 $('agentGrid').innerHTML=AGENTS.map(a=>`<article class="card"><div class="iconbox" style="color:${a.color}">${icon(a.icon)}</div><span class="vote">${a.role}</span><h3>${a.name}</h3><p>${AGENT_TEXT[a.id]}</p><small style="color:var(--muted)">Confidence <b id="conf-${a.id}">--</b></small><div class="meter"><i id="confbar-${a.id}" style="width:60%"></i></div></article>`).join('');
 $('chips').innerHTML=AGENTS.map((a,i)=>`<span class="agentchip" style="color:${a.color};${['top:18px;left:6%','top:54px;right:4%','top:44%;left:3%','top:58%;right:4%','bottom:168px;left:6%'][i]};animation-delay:${i*.45}s">${icon(a.icon)}${a.name}</span>`).join('');
 
@@ -360,6 +397,7 @@ function render(animate=true){
  $('drift').innerHTML=drift(a.rows).map(d=>`<div class="row"><span><b>${d.name}</b><br><small>Target ${d.target}% · now ${d.current}%</small></span><b>${d.delta>0?'Sell':'Buy'} ${Math.abs(d.delta)}%</b></div>`).join('');
  $('ladder').innerHTML=exitLadder(a.rows,amount).map(l=>`<div class="row"><span><b>${l.step}. ${l.name}</b><br><small>${l.chain} · liquidity ${l.liquidity}/100 · ${l.window}</small></span><b>${money(l.value)}</b></div>`).join('');
  $('receiptId').textContent=id;
+ if($('vaultAmount')){$('vaultAmount').textContent=money(amount);$('vaultQuorum').textContent=yes+' of 5 approve';$('vaultTarget').textContent=a.apy+'% APY';$('vaultReceipt').textContent=id}
  $('receiptBody').textContent=`${money(amount)} · risk ${risk}/10 · ${goal} · quorum ${yes}/5 · target ${a.apy}% · signers ${threshold} of 5`;
  drawProjection(p.points);
 }
@@ -370,7 +408,7 @@ $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(
  $('amount').value=p.amount;$('risk').value=p.risk;$('shock').value=p.shock;$('dca').value=p.dca;goal=p.goal;
  document.querySelectorAll('#goals button').forEach(x=>x.classList.toggle('on',x.dataset.goal===goal));
  render();activity('Preset loaded',b.textContent+' mandate is on the council floor.');toast(b.textContent+' preset loaded')});
-['amount','risk','shock','dca'].forEach(id=>$(id).addEventListener('input',()=>{render(false);if(window.__qvMarketReady&&$('coinTable')){renderCoinTable();const amt=Math.max(100,+$('amount').value||25000);$('dashTotal').textContent='$'+amt.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}}));
+['amount','risk','shock','dca'].forEach(id=>$(id).addEventListener('input',()=>render(false)));
 document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{if(sortKey===b.dataset.sort)sortDir*=-1;else{sortKey=b.dataset.sort;sortDir=-1}render(false)});
 $('run').onclick=()=>{render(true);activity('Council convened',`Receipt ${current.id} sealed with quorum ${current.votes.filter(v=>v.vote==='approve').length} of 5.`);toast('Council convened. Votes sealed in receipt.')};
 $('dockRun').onclick=()=>{goPage('mandate');setTimeout(()=>$('run').click(),350)};
@@ -511,15 +549,6 @@ async function loadChains(){
   }else{$('block-'+c.id).textContent='reconnecting';$('gas-'+c.id).textContent='Public RPC busy. Retrying automatically.'}
  }
 }
-async function loadPrices(){
- try{
-  const r=await fetch('https://coins.llama.fi/prices/current/coingecko:ethereum,coingecko:solana,coingecko:bitcoin,coingecko:usd-coin');
-  const j=await r.json();const c=j.coins;
-  const rows=[['ETH',c['coingecko:ethereum']],['SOL',c['coingecko:solana']],['BTC',c['coingecko:bitcoin']],['USDC',c['coingecko:usd-coin']]];
-  $('ticker').innerHTML=rows.filter(([,v])=>v).map(([s,v])=>`<span class="tick">${s} <span>$${v.price.toLocaleString(undefined,{maximumFractionDigits:v.price<10?4:0})}</span></span>`).join('')
-   +`<span class="tick"><span class="dot"></span> Live prices</span>`;
- }catch(e){$('ticker').innerHTML='<span class="tick">Prices reconnecting</span>'}
-}
 
 /* Canvas visualisations */
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -592,169 +621,37 @@ function goPage(page){
  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===page));
  document.title='QuorumVault · '+page[0].toUpperCase()+page.slice(1);
  scrollTo({top:0,behavior:'instant'});
- drawAll();if(window.__qvMarketReady)loadMarket();
+ drawAll();
 }
 function routeFromHash(){
  const m=location.hash.match(/^#\/(\w+)/);
- const legacy={'#top':'home','#agents':'agents','#mandate':'mandate','#allocation':'analyze','#web3':'analyze','#growth':'analyze','#proof':'proof','#markets':'home','#roadmap':'proof'};
+ const legacy={'#top':'home','#agents':'agents','#mandate':'mandate','#allocation':'analyze','#web3':'analyze','#growth':'analyze','#proof':'proof','#roadmap':'proof'};
  goPage(m?m[1]:(legacy[location.hash.split('?')[0]]||'home'));
 }
 addEventListener('hashchange',routeFromHash);
 routeFromHash();
 render(true);
 activity('Council ready','Five agents loaded. Connect a wallet or run the mandate.');
-loadPrices();loadChains();
-setInterval(loadPrices,30000);setInterval(loadChains,20000);
+loadChains();
+setInterval(loadChains,20000);
 
 
-let mSym='ETHUSDT',mTf='1h',mTimer,mSeq=0;const mCache={},mTicks={};const COINS=[['BTCUSDT','Bitcoin','BTC','#f7931a'],['ETHUSDT','Ethereum','ETH','#8a9cff'],['SOLUSDT','Solana','SOL','#3ddc97'],['BNBUSDT','BNB Chain','BNB','#f0b90b']];
-function fetchT(url,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms||8000);
- return fetch(url,{signal:c.signal}).then(r=>{clearTimeout(t);if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{clearTimeout(t);throw e})}
-function drawMarketLoading(msg){
- const c=$('marketCanvas'),ctx=c.getContext('2d'),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
- ctx.strokeStyle=document.documentElement.dataset.theme==='dark'?'rgba(180,190,255,.16)':'rgba(80,90,180,.16)';ctx.lineWidth=1;
- for(let i=1;i<5;i++){const y=H*i/5;ctx.beginPath();ctx.moveTo(24,y);ctx.lineTo(W-24,y);ctx.stroke()}
- for(let i=1;i<7;i++){const x=W*i/7;ctx.beginPath();ctx.moveTo(x,24);ctx.lineTo(x,H-24);ctx.stroke()}
- ctx.fillStyle=themeInk();ctx.font='900 30px Inter,system-ui';ctx.textAlign='center';
- ctx.fillText(msg||'Loading live candles',W/2,H/2-8);
- ctx.font='650 20px Inter,system-ui';ctx.fillText(mSym.replace('USDT',' / USD')+' · '+mTf,W/2,H/2+30);ctx.textAlign='left';
-}
-async function krakenMarket(pair,mins){
- const [ko,to,dep]=await Promise.allSettled([
-  fetchT(`https://api.kraken.com/0/public/OHLC?pair=${pair}&interval=${mins}`),
-  fetchT(`https://api.kraken.com/0/public/Ticker?pair=${pair}`),
-  fetchT(`https://api.kraken.com/0/public/Depth?pair=${pair}&count=8`)]);
- let candles=null,tick=null,book=null;
- if(ko.status==='fulfilled'&&ko.value.result){const arr=Object.values(ko.value.result).find(Array.isArray);
-  if(arr&&arr.length)candles=arr.slice(-72).map(x=>[x[0]*1000,+x[1],+x[2],+x[3],+x[4]])}
- if(to.status==='fulfilled'&&to.value.result){const t=Object.values(to.value.result)[0];
-  if(t)tick={last:+t.c[0],open:+t.o,high:+t.h[1],low:+t.l[1],vol:+t.v[1]}}
- if(dep.status==='fulfilled'&&dep.value.result){const d=Object.values(dep.value.result)[0];
-  if(d)book={asks:d.asks.map(x=>[+x[0],+x[1]]),bids:d.bids.map(x=>[+x[0],+x[1]])}}
- return {candles,tick,book,src:'Kraken'};
-}
-async function okxMarket(inst,bar){
- const [co,to,bo]=await Promise.allSettled([
-  fetchT(`https://www.okx.com/api/v5/market/candles?instId=${inst}&bar=${bar}&limit=72`),
-  fetchT(`https://www.okx.com/api/v5/market/ticker?instId=${inst}`),
-  fetchT(`https://www.okx.com/api/v5/market/books?instId=${inst}&sz=8`)]);
- let candles=null,tick=null,book=null;
- if(co.status==='fulfilled'&&co.value.data&&co.value.data.length)
-  candles=co.value.data.slice().reverse().map(x=>[+x[0],+x[1],+x[2],+x[3],+x[4]]);
- if(to.status==='fulfilled'&&to.value.data&&to.value.data[0]){const t=to.value.data[0];
-  tick={last:+t.last,open:+t.open24h,high:+t.high24h,low:+t.low24h,vol:+t.vol24h}}
- if(bo.status==='fulfilled'&&bo.value.data&&bo.value.data[0]){const d=bo.value.data[0];
-  book={asks:d.asks.map(x=>[+x[0],+x[1]]),bids:d.bids.map(x=>[+x[0],+x[1]])}}
- return {candles,tick,book,src:'OKX'};
-}
-async function loadMarket(){
- const seq=++mSeq,sym=mSym,tf=mTf,key=sym+tf;
- const pair={BTCUSDT:'XBTUSD',ETHUSDT:'ETHUSD',SOLUSDT:'SOLUSD',BNBUSDT:'BNBUSD'}[sym];
- const inst=sym.replace('USDT','-USDT');
- const mins={'15m':15,'1h':60,'4h':240,'1d':1440}[tf];
- const bar={'15m':'15m','1h':'1H','4h':'4H','1d':'1Dutc'}[tf];
- if(mCache[key]){renderMarket(mCache[key],sym,tf)}
- else{drawMarketLoading('Loading '+sym.replace('USDT','')+' candles');
-  $('mPrice').textContent='Loading';$('mChange').textContent='Loading';
-  $('marketStatus').textContent='Loading live '+sym.replace('USDT',' / USD')+' candles and prices.'}
- let data=await krakenMarket(pair,mins).catch(()=>null);
- if(seq!==mSeq)return;
- if(!data||!data.candles||!data.tick){
-  const alt=await okxMarket(inst,bar).catch(()=>null);
-  if(seq!==mSeq)return;
-  if(alt){data={candles:(data&&data.candles)||alt.candles,tick:(data&&data.tick)||alt.tick,
-   book:(data&&data.book)||alt.book,src:alt.candles&&!(data&&data.candles)?'OKX':(data?data.src:'OKX')}}
- }
- if(data&&(data.candles||data.tick)){mCache[key]=data;renderMarket(data,sym,tf)}
- else{
-  $('marketStatus').innerHTML='Market feed reconnecting. <button class="btn" style="padding:6px 12px" onclick="loadMarket()">Retry now</button>';
-  drawMarketLoading('Feed reconnecting');
-  setTimeout(()=>{if(seq===mSeq)loadMarket()},4000);
- }
-}
-function renderMarket(data,sym,tf){
- const k=data.candles,t=data.tick,d=data.book;
- if(k&&k.length)drawMarket(k,sym);
- if(t){mTicks[sym]=t;
-  const ch=(t.last/t.open-1)*100;
-  const amt=Math.max(100,+$('amount').value||25000);
-  $('dashTotal').textContent='$'+amt.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-  $('dashChange').className='dchg '+(ch>=0?'up':'down');
-  $('dashChange').innerHTML=(ch>=0?'▲ +':'▼ ')+ch.toFixed(2)+'% <span>vs 24 hours · '+sym.replace('USDT','')+'</span>';
-  $('dashPair').textContent=sym.replace('USDT',' / USD')+' · '+tf+' candles';
-  renderCoinTable();
-  $('mPrice').textContent='$'+t.last.toLocaleString(undefined,{maximumFractionDigits:t.last<10?4:2});
-  $('mChange').innerHTML=`<span class="${ch>=0?'up':'down'}">${ch>=0?'+':''}${ch.toFixed(2)}%</span>`;
-  $('mRange').textContent='$'+t.high.toLocaleString()+' / $'+t.low.toLocaleString();
-  $('mVol').textContent=t.vol.toLocaleString(undefined,{maximumFractionDigits:0})+' '+sym.replace('USDT','');
- }
- $('marketStatus').innerHTML=`<span class="livepill">● LIVE</span> ${sym.replace('USDT',' / USD')} · ${tf} candles · ${data.src} · updated ${new Date().toLocaleTimeString()}`;
- if(d&&d.bids.length){
-  const max=Math.max(...d.bids.map(x=>x[1]),...d.asks.map(x=>x[1]),0.0001);
-  $('depthBook').innerHTML=[...d.asks.slice().reverse().map(x=>['Ask',x,'#dc2626']),...d.bids.map(x=>['Bid',x,'#16a34a'])].map(([side,x,c])=>`<div class="depthrow"><span style="color:${c};font-weight:850">${side} $${x[0].toLocaleString()}</span><b>${x[1].toFixed(3)}</b><span class="depthbar"><i style="width:${Math.max(4,x[1]/max*100)}%;background:${c}"></i></span></div>`).join('');
- }
- if(k&&k.length){
-  const closes=k.map(x=>x[4]),trend=(closes.at(-1)/closes[0]-1)*100,vol=Math.max(...k.map(x=>x[2]))/Math.min(...k.map(x=>x[3]))-1;
-  $('marketRead').textContent=`Scout: ${sym.replace('USDT','')} is ${trend>=0?'trending up':'cooling down'} ${Math.abs(trend).toFixed(2)}% across this window. Range volatility is ${(vol*100).toFixed(2)}%. Risk keeps the quorum strict when depth thins, Liquidity favours sleeves that can exit without moving price.`;
- }
-}
-
-function renderCoinTable(){
- const amt=Math.max(100,+$('amount').value||25000),share={BTCUSDT:.3,ETHUSDT:.4,SOLUSDT:.15,BNBUSDT:.15};
- $('coinTable').innerHTML='<div class="chead"><span></span><span>4 coins selected</span><span>Price</span><span class="hideS">24h</span><span>Amount</span></div>'+
- COINS.map(([sym,name,code,col])=>{const t=mTicks[sym];const ch=t?(t.last/t.open-1)*100:null;
-  const units=t?(amt*share[sym]/t.last):null;
-  return `<button type="button" class="crow ${sym===mSym?'on':''}" data-coin="${sym}" aria-label="Chart ${name}"><span class="coinic" style="background:${col}">${code[0]}</span><span><b>${name}</b><small>${code}/USD</small></span><b>${t?'$'+t.last.toLocaleString(undefined,{maximumFractionDigits:t.last<10?4:2}):'Loading'}</b><span class="hideS ${ch===null?'':ch>=0?'up':'down'}" style="font-weight:900">${ch===null?'--':(ch>=0?'+':'')+ch.toFixed(2)+'%'}</span><span><b>${units?units.toLocaleString(undefined,{maximumFractionDigits:units<1?4:3}):'--'}</b><small>${code} · $${(amt*share[sym]).toLocaleString()}</small></span></button>`}).join('');
-}
-$('coinTable').onclick=e=>{const b=e.target.closest('[data-coin]');if(!b)return;mSym=b.dataset.coin;[...$('assetTabs').children].forEach(x=>x.classList.toggle('on',x.dataset.sym===mSym));loadMarket()};
-async function loadCoinTicks(){
- for(const [sym] of COINS){if(mTicks[sym])continue;
-  const pair={BTCUSDT:'XBTUSD',ETHUSDT:'ETHUSD',SOLUSDT:'SOLUSD',BNBUSDT:'BNBUSD'}[sym];
-  try{const j=await fetchT('https://api.kraken.com/0/public/Ticker?pair='+pair,6000);
-   const t=j.result&&Object.values(j.result)[0];
-   if(t)mTicks[sym]={last:+t.c[0],open:+t.o,high:+t.h[1],low:+t.l[1],vol:+t.v[1]};}catch(e){}
-  renderCoinTable();}
-}
-function drawMarket(k,sym){
- sym=sym||mSym;
- const c=$('marketCanvas'),ctx=c.getContext('2d'),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
- const hi=Math.max(...k.map(x=>x[2])),lo=Math.min(...k.map(x=>x[3])),pad=(hi-lo)*.1||1,min=lo-pad,max=hi+pad;
- const L=18,R=W-92,T=54,B=H-46;
- const X=i=>L+i*(R-L)/Math.max(1,k.length-1),Y=v=>T+(max-v)/(max-min)*(B-T);
- ctx.font='650 15px Inter,system-ui';
- for(let i=0;i<5;i++){const v=min+(max-min)*i/4,y=Y(v);
-  ctx.strokeStyle='rgba(160,170,255,.14)';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();
-  ctx.fillStyle='#9aa6d8';ctx.fillText(v.toLocaleString(undefined,{maximumFractionDigits:v<10?2:0}),R+10,y+5)}
- const closes=k.map(x=>x[4]);
- const grad=ctx.createLinearGradient(0,T,0,B);grad.addColorStop(0,'rgba(61,220,151,.34)');grad.addColorStop(1,'rgba(61,220,151,0)');
- ctx.beginPath();closes.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));
- ctx.lineTo(X(k.length-1),B);ctx.lineTo(X(0),B);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
- const bw=Math.max(4,(R-L)/k.length*.55);
- k.forEach((x,i)=>{const o=x[1],h=x[2],l=x[3],cl=x[4],col=cl>=o?'#3ddc97':'#ff7a90';
-  ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=2;
-  ctx.beginPath();ctx.moveTo(X(i),Y(h));ctx.lineTo(X(i),Y(l));ctx.stroke();
-  const y1=Y(Math.max(o,cl)),y2=Y(Math.min(o,cl));ctx.fillRect(X(i)-bw/2,y1,bw,Math.max(3,y2-y1))});
- ctx.strokeStyle='#3ddc97';ctx.lineWidth=3;ctx.lineJoin='round';ctx.beginPath();
- closes.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.stroke();
- const last=closes.at(-1),lx=X(k.length-1),ly=Y(last);
- ctx.fillStyle='#3ddc97';ctx.beginPath();ctx.arc(lx,ly,7,0,7);ctx.fill();
- ctx.strokeStyle='#0a0f2b';ctx.lineWidth=3;ctx.stroke();
- ctx.fillStyle='#eef2ff';ctx.font='950 30px Inter,system-ui';
- ctx.fillText(sym.replace('USDT','')+'  $'+last.toLocaleString(undefined,{maximumFractionDigits:last<10?4:2}),L,36);
- const tag='$'+last.toLocaleString(undefined,{maximumFractionDigits:last<10?2:0});
- ctx.font='900 16px Inter,system-ui';const tw=ctx.measureText(tag).width+18;
- ctx.fillStyle='#3ddc97';ctx.beginPath();ctx.roundRect(R+4,Math.max(T,Math.min(B-30,ly-15)),tw,30,8);ctx.fill();
- ctx.fillStyle='#06281a';ctx.fillText(tag,R+13,Math.max(T,Math.min(B-30,ly-15))+21);
- ctx.fillStyle='#9aa6d8';ctx.font='650 14px Inter,system-ui';
- [0,.25,.5,.75,1].forEach(f=>{const i=Math.round(f*(k.length-1)),d=new Date(k[i][0]);
-  const lab=mTf==='1d'?d.toLocaleDateString(undefined,{month:'short',day:'numeric'}):d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-  ctx.fillText(lab,Math.min(R-56,X(i)-24),H-16)});
-}
-$('assetTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;mSym=b.dataset.sym;[...$('assetTabs').children].forEach(x=>x.classList.toggle('on',x===b));loadMarket()};
-$('tfTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;mTf=b.dataset.tf;[...$('tfTabs').children].forEach(x=>x.classList.toggle('on',x===b));loadMarket()};
-window.loadMarket=loadMarket;window.__qvMarketReady=true;
-renderCoinTable();drawMarketLoading('Loading live candles');
-loadMarket();loadCoinTicks();mTimer=setInterval(loadMarket,30000);
+/* Quorum vault cube: tap a face, the vault turns to it. Idle spin resumes. */
+const FACES=[
+ {id:'scout',name:'Scout',role:'Yield discovery',icon:'radar',rot:'rotateX(-18deg) rotateY(0deg)',text:'Finds yield sleeves and ranks them by mandate fit, not headline APY alone. Scout opens every council round, then the other faces turn in.'},
+ {id:'risk',name:'Risk',role:'Drawdown guard',icon:'shield',rot:'rotateX(-18deg) rotateY(-90deg)',text:'Blocks plans that breach drawdown, concentration or volatility guardrails. Risk can force a revise vote before anything is staged.'},
+ {id:'liquidity',name:'Liquidity',role:'Exit depth',icon:'waves',rot:'rotateX(-18deg) rotateY(-180deg)',text:'Measures how fast the treasury can exit when conditions turn. The exit ladder leaves fastest liquidity first, nothing trapped behind the slowest sleeve.'},
+ {id:'compliance',name:'Compliance',role:'Policy checks',icon:'scale',rot:'rotateX(-18deg) rotateY(90deg)',text:'Checks pool caps, chain spread and signer policy before routing. Seven policy checks run as code, outside agent text.'},
+ {id:'executor',name:'Executor',role:'Tranche staging',icon:'bolt',rot:'rotateX(-108deg) rotateY(0deg)',text:'Builds tranches and prepares the multisig proposal for a human. Executor stages, it never signs and never moves funds alone.'},
+ {id:'signer',name:'Signer',role:'Human approval',icon:'wallet',rot:'rotateX(72deg) rotateY(0deg)',text:'The sixth face is yours. Agents propose, policy disposes, and a person signs the sealed receipt with their own wallet before funds move.'}];
+let vaultTimer=null;
+$('agentPick').innerHTML=FACES.map((f,i)=>`<button type="button" data-face="${i}" class="${i===0?'on':''}" aria-label="Turn vault to ${f.name}">${icon(f.icon)}${f.name}</button>`).join('');
+$('agentPick').addEventListener('click',e=>{const b=e.target.closest('[data-face]');if(!b)return;const f=FACES[+b.dataset.face];
+ document.querySelectorAll('#agentPick button').forEach(x=>x.classList.toggle('on',x===b));
+ const cube=$('vaultCube');cube.classList.remove('spin');cube.style.transform=f.rot;
+ $('vaultRole').textContent=f.role;$('vaultName').textContent=f.name;$('vaultText').textContent=f.text;
+ clearTimeout(vaultTimer);vaultTimer=setTimeout(()=>{cube.style.transform='';cube.classList.add('spin')},9000);
+ activity('Vault face',f.name+' · '+f.role+'.');});
 </script>
 <script type="module" src="./wallet.js?v=rk20261225b"></script>
 </body></html>
