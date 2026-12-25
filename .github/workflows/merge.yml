@@ -1,0 +1,20 @@
+name: merge
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o quorumvault-controlroom.zip -d _extract
+          find _extract -maxdepth 3 -type f | sort
+          idx=$(find _extract -name index.html | awk -F/ '{print NF, $0}' | sort -n | head -1 | cut -d' ' -f2-)
+          if [ -n "$idx" ]; then dir=$(dirname "$idx"); cp -a "$dir"/. .; else cp -a _extract/. .; fi
+          rm -rf _extract quorumvault-controlroom.zip
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m "Merge QuorumVault controlroom" || exit 0
+          git push
