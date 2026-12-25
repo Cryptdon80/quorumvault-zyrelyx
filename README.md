@@ -51,3 +51,8 @@ Agents page now carries autonomy modes (Observe, Propose, Stage for signer), pol
 
 ## 25 Dec market and wallet fix
 Market desk now loads candles, ticker and depth independently with timeouts, Kraken primary and OKX fallback for BTC ETH SOL BNB, cached last good data, loading canvas and retry. Connect button carries the RainbowKit mark; if the RainbowKit module is still loading, a wallet picker opens immediately with detected browser wallets so connecting never dead-ends, then the full RainbowKit modal takes over once loaded.
+
+
+## Dashboard price charts
+
+Home opens with a dark portfolio dashboard in the style of pro crypto dashboards: total portfolio from the treasury mandate, 24 hour change, timeframe tabs, a live candlestick chart with mint price line and area fill, price axis and last price tag, last price, change, high, low and volume cards, and a coins selected table for Bitcoin, Ethereum, Solana and BNB with live price, 24 hour change and amount. Tapping a coin charts it. Candles and prices come from Kraken with OKX fallback, refreshing every 30 seconds.

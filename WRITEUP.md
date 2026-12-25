@@ -26,3 +26,8 @@ Research into multi agent treasury governance pointed at one pattern: agents pro
 
 ## 25 Dec market and wallet update
 Live market desk hardened: BTC ETH SOL BNB candlesticks, last price, 24h change, range, volume and order book depth load independently with Kraken primary and OKX fallback, so one slow feed never blanks the chart. Wallet connect is visible in the header with the RainbowKit mark and opens a wallet picker instantly while RainbowKit loads, with connected address, network and balance shown across header, hero and Analyze balances.
+
+
+## Dashboard price charts
+
+Home opens with a dark portfolio dashboard in the style of pro crypto dashboards: total portfolio from the treasury mandate, 24 hour change, timeframe tabs, a live candlestick chart with mint price line and area fill, price axis and last price tag, last price, change, high, low and volume cards, and a coins selected table for Bitcoin, Ethereum, Solana and BNB with live price, 24 hour change and amount. Tapping a coin charts it. Candles and prices come from Kraken with OKX fallback, refreshing every 30 seconds.
