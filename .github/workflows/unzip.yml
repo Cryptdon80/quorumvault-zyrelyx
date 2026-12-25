@@ -8,12 +8,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          unzip -o zyrelyx-quorumvault.zip -d _extract
+          unzip -o quorumvault-liveprices.zip -d _extract
           idx=$(find _extract -name index.html | awk -F/ '{print NF, $0}' | sort -n | head -1 | cut -d' ' -f2-)
           if [ -n "$idx" ]; then dir=$(dirname "$idx"); cp -a "$dir"/. .; else cp -a _extract/. .; fi
-          rm -rf _extract zyrelyx-quorumvault.zip
+          rm -rf _extract quorumvault-liveprices.zip
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A
-          git commit -m "Extract QuorumVault static site" || exit 0
+          git commit -m "Deploy QuorumVault live prices" || exit 0
           git push
