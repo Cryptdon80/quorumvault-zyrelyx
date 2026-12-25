@@ -2,7 +2,7 @@
 
 Five agents. One treasury decision.
 
-QuorumVault is a multi agent Web3 treasury council for Zyrelyx Global AI Hackathon. A user sets amount, risk mandate, goal and stress shock. Scout, Risk, Liquidity, Compliance and Executor debate from specialist lenses, vote with reasons, produce an allocation with an exit plan, and seal a decision receipt for a human signer.
+QuorumVault is a multi agent Web3 treasury council for Zyrelyx Global AI Hackathon. Connect a real wallet, set amount, risk mandate, goal and stress shock. Scout, Risk, Liquidity, Compliance and Executor debate from specialist lenses, vote with reasons, produce an allocation with an exit plan, and seal a decision receipt a human signer can sign with their wallet.
 
 ## Run
 
@@ -20,18 +20,25 @@ Then visit `http://localhost:8080`.
 node test.mjs
 ```
 
+17 tests cover allocation, council, stress, receipt, projection, scenarios, chain exposure, exit ladder, goal compare, drift and multisig proposal.
+
 ## Architecture
 
-- `engine.js` pure allocation, council, stress and receipt logic.
-- `index.html` shrinking navigation, live animated SVG icons, solid 3D vault cube, council floor, allocation donut, proof receipt and JSON export.
-- Wallet button uses `window.ethereum` when a Web3 browser is present, with a sample treasury path otherwise.
+- `engine.js` pure allocation, council, stress, receipt, projection, scenario, drift, exit ladder and proposal logic.
+- `index.html` light first design with dark switch, liquid glass bottom dock with centre convene action, new gradient quorum logo, animated chain network canvas, flow map from chains through agents to signer, live prices, public RPC block heights, pool explorer, projection chart and proof tools.
+- Wallet layer uses EIP-6963 multi wallet discovery plus injected providers in a RainbowKit style connect modal. Account and chain changes update balance, network and block in real time. Network switching, receipt signing with personal_sign and disconnect are wired. A full RainbowKit React build needs a WalletConnect project id, the modal and provider layer are structured to swap in.
+- Live prices come from the DefiLlama coins API. Chain blocks and gas come from public RPC endpoints for Ethereum, Base, Arbitrum and Polygon, with automatic retry states.
+
+## Features
+
+Treasury presets, mandate tuning, agent confidence meters, council debate, allocation donut, chain exposure, sortable pool explorer, wallet panel, live activity feed, 12 month projection with monthly top ups, bear base bull scenarios, goal compare, rebalance drift trades, exit ladder, signer threshold, receipt JSON export, multisig proposal export, share link that restores the mandate, saved mandates on device.
 
 ## Proof and roadmap
 
-Proof today: mandate to allocation flow, five agent votes with reasons, quorum count, stress model, sealed receipt, JSON export, wallet connection path, tested engine.
+Proof today: mandate to allocation flow, five agent votes with reasons, quorum count, stress model, sealed receipt, wallet connection with real time balance and chain, receipt signing, network switching, live prices, public RPC blocks, projection, exit ladder, exports, tested engine.
 
-Next release: live pool APY and depth feeds, onchain volatility streams, multisig proposal generation from the receipt, transaction simulation before signature.
+Next release: RainbowKit React shell with WalletConnect project id, live pool APY and depth feeds, onchain volatility streams, multisig proposal submission from the receipt, transaction simulation before signature.
 
 ## Submission
 
-Zyrelyx Global AI Hackathon, deadline 31 Dec 2026 16:15 GMT+1. Live link, repository and demo video are added at deploy time.
+Zyrelyx Global AI Hackathon, deadline 31 Dec 2026 16:15 GMT+1. Live https://quorumvault-zyrelyx.vercel.app and repository https://github.com/Cryptdon80/quorumvault-zyrelyx

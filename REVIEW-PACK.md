@@ -12,3 +12,17 @@ Cycle 5 critique: copy must stay professional. Fix: Proof and roadmap wording, n
 
 ## Parent browser steps
 Deploy zip to new GitHub repo Cryptdon80/quorumvault-zyrelyx and Vercel quorumvault-zyrelyx, verify live mobile and desktop, run top model reviews with whole live link, implement corrections, record PC demo per DEMO-SCRIPT.md, submit on Devpost Zyrelyx before 31 Dec 2026 16:15 GMT+1, email stillj046@gmail.com built and submitted separately with live, repo and demo links.
+
+
+## Upgrade review 25 Dec, light liquid wallet build
+
+Internal review cycles implemented:
+1. Dark only rejected. Light first palette, iridescent violet blue teal gradient, new quorum ring logo, dark switch persisted.
+2. Hamburger and plain nav replaced with liquid glass bottom dock, centre gradient convene action, active state, live icons.
+3. Wallet was a stub. EIP-6963 discovery, RainbowKit style modal, real time balance chain block, account and chain listeners, network switching, disconnect, receipt signing.
+4. No Web3 visualisation. Animated chain network hero canvas, chains to agents to vault to signer flow map, live prices, public RPC blocks and gas, chain cards.
+5. Thin features. Presets, confidence meters, chain exposure, sortable pool explorer, projection with top ups, scenarios, goal compare, drift trades, exit ladder, signer threshold, multisig proposal export, share link, saved mandates, activity feed.
+6. Screenshot review mobile and desktop, light and dark, modal, wallet connected and receipt signed with a mock provider. Fixed brand truncation, dock toast overlap, chip overlap, pale agent colours, mobile wallet address overflow.
+
+Internal score after upgrade: 17.5/20. Remaining gains: RainbowKit React shell with WalletConnect project id, live pool APY feeds, Safe submission, fresh PC demo recording of the new light design.
+Top model external review: parent to run with whole live link after deploy, implement mistakes, recycle toward 20/20.

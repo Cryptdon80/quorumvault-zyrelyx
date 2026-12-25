@@ -1,9 +1,9 @@
 export const AGENTS=[
-{id:'scout',name:'Scout',role:'Yield discovery',color:'#c8f169',icon:'radar'},
-{id:'risk',name:'Risk',role:'Drawdown guard',color:'#ffb86b',icon:'shield'},
-{id:'liquidity',name:'Liquidity',role:'Exit depth',color:'#7dd3fc',icon:'waves'},
-{id:'compliance',name:'Compliance',role:'Policy check',color:'#f0abfc',icon:'scale'},
-{id:'executor',name:'Executor',role:'Trade routing',color:'#a7f3d0',icon:'bolt'}];
+{id:'scout',name:'Scout',role:'Yield discovery',color:'#16a34a',icon:'radar'},
+{id:'risk',name:'Risk',role:'Drawdown guard',color:'#ea580c',icon:'shield'},
+{id:'liquidity',name:'Liquidity',role:'Exit depth',color:'#0284c7',icon:'waves'},
+{id:'compliance',name:'Compliance',role:'Policy check',color:'#c026d3',icon:'scale'},
+{id:'executor',name:'Executor',role:'Trade routing',color:'#059669',icon:'bolt'}];
 export const POOLS=[
 {name:'Stable reserve',apy:4.2,risk:1,liquidity:98,chain:'Base'},
 {name:'Treasury bills',apy:5.1,risk:1.4,liquidity:94,chain:'Ethereum'},
@@ -40,4 +40,52 @@ export function receipt(amount,risk,goal){
  const a=allocate(amount,risk,goal);const body=JSON.stringify({amount,risk,goal,rows:a.rows.map(r=>[r.name,r.pct])});
  let h=2166136261;for(const c of body){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}
  return 'QV-'+(h>>>0).toString(16).toUpperCase().padStart(8,'0');
+}
+
+export const CHAINS=[
+{id:1,name:'Ethereum',hex:'0x1',color:'#627eea',rpc:'https://cloudflare-eth.com',explorer:'https://etherscan.io'},
+{id:8453,name:'Base',hex:'0x2105',color:'#0052ff',rpc:'https://mainnet.base.org',explorer:'https://basescan.org'},
+{id:42161,name:'Arbitrum',hex:'0xa4b1',color:'#28a0f0',rpc:'https://arb1.arbitrum.io/rpc',explorer:'https://arbiscan.io'},
+{id:137,name:'Polygon',hex:'0x89',color:'#8247e5',rpc:'https://polygon-rpc.com',explorer:'https://polygonscan.com'}];
+export function projection(amount,apy,months=12,dca=0){
+ const r=apy/100/12;let bal=amount;const pts=[Math.round(bal)];
+ for(let m=1;m<=months;m++){bal=bal*(1+r)+dca;pts.push(Math.round(bal))}
+ return{points:pts,end:pts[pts.length-1],gain:pts[pts.length-1]-amount-dca*months};
+}
+export function scenarios(amount,risk,goal){
+ const a=allocate(amount,risk,goal);
+ return['Bear','Base','Bull'].map((name,i)=>{
+  const apy=Math.max(.5,a.apy*[.35,1,1.55][i]);
+  const p=projection(amount,apy,12,0);
+  return{name,apy:+apy.toFixed(2),end:p.end,gain:p.gain};
+ });
+}
+export function chainExposure(rows){
+ const map={};rows.forEach(r=>{map[r.chain]=(map[r.chain]||0)+r.pct});
+ return Object.entries(map).map(([chain,pct])=>({chain,pct})).sort((a,b)=>b.pct-a.pct);
+}
+export function exitLadder(rows,amount){
+ return [...rows].sort((a,b)=>b.liquidity-a.liquidity).map((r,i)=>({
+  step:i+1,name:r.name,chain:r.chain,value:r.value,liquidity:r.liquidity,
+  window:r.liquidity>=94?'Same day':r.liquidity>=85?'1 to 2 days':r.liquidity>=75?'2 to 4 days':'Staged over a week'
+ }));
+}
+export function compareGoals(amount,risk){
+ return['conservative','balanced','growth'].map(goal=>{
+  const a=allocate(amount,risk,goal);const s=stress(amount,risk,goal,30);
+  return{goal,apy:a.apy,riskScore:a.riskScore,liquidity:a.liquidity,annual:a.annual,stressLoss:s.loss};
+ });
+}
+export function drift(rows,move=18){
+ return rows.map(r=>{
+  const drifted=Math.max(1,r.pct*(1+(r.risk-3)*move/100));
+  return{name:r.name,target:r.pct,current:+drifted.toFixed(1)};
+ }).map((r,i,all)=>{const total=all.reduce((s,x)=>s+x.current,0);return{...r,current:+(r.current/total*100).toFixed(1),delta:+(r.current/total*100-r.target).toFixed(1)}});
+}
+export function safeProposal(id,rows,threshold=3,signers=5){
+ return{
+  type:'QuorumVault multisig proposal',receipt:id,threshold:`${threshold} of ${signers}`,
+  transactions:rows.map(r=>({action:'Allocate',sleeve:r.name,chain:r.chain,weightPct:r.pct,valueUsd:r.value,note:'Signer confirms exact tranche before execution'})),
+  guardrails:['Quorum 4 of 5 agents','Human signer gate','Per pool cap checked','Liquidity floor checked']
+ };
 }

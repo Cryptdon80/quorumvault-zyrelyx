@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import{AGENTS,allocate,council,stress,receipt}from'./engine.js';
+import{AGENTS,CHAINS,allocate,council,stress,receipt,projection,scenarios,chainExposure,exitLadder,compareGoals,drift,safeProposal}from'./engine.js';
 let n=0;const t=(name,fn)=>{fn();n++;console.log('ok',name)};
 t('five agents',()=>assert.equal(AGENTS.length,5));
 t('allocation sums 100',()=>assert.equal(allocate(25000,4,'balanced').rows.reduce((s,r)=>s+r.pct,0),100));
@@ -10,4 +10,12 @@ t('quorum reachable',()=>assert.ok(council(25000,4,'balanced').filter(v=>v.vote=
 t('stress remaining positive',()=>assert.ok(stress(25000,4,'balanced',60).remaining>0));
 t('receipt stable',()=>assert.equal(receipt(25000,4,'balanced'),receipt(25000,4,'balanced')));
 t('receipt changes with mandate',()=>assert.notEqual(receipt(25000,4,'balanced'),receipt(30000,4,'balanced')));
+t('four chains',()=>assert.equal(CHAINS.length,4));
+t('projection grows with dca',()=>assert.ok(projection(10000,8,12,500).end>projection(10000,8,12,0).end));
+t('scenarios ordered',()=>{const x=scenarios(25000,4,'balanced');assert.ok(x[0].end<x[1].end&&x[1].end<x[2].end)});
+t('chain exposure sums 100',()=>assert.equal(chainExposure(allocate(25000,4,'balanced').rows).reduce((s,c)=>s+c.pct,0),100));
+t('exit ladder fastest first',()=>{const l=exitLadder(allocate(25000,4,'balanced').rows,25000);assert.ok(l[0].liquidity>=l[l.length-1].liquidity)});
+t('compare three goals',()=>assert.equal(compareGoals(25000,4).length,3));
+t('drift deltas near zero sum',()=>assert.ok(Math.abs(drift(allocate(25000,4,'balanced').rows).reduce((s,d)=>s+d.delta,0))<1));
+t('safe proposal threshold',()=>assert.equal(safeProposal('QV-1',allocate(25000,4,'balanced').rows,3,5).threshold,'3 of 5'));
 console.log(n+' tests passed');
