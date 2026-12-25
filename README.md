@@ -42,3 +42,6 @@ Next release: RainbowKit React shell with WalletConnect project id, live pool AP
 ## Submission
 
 Zyrelyx Global AI Hackathon, deadline 31 Dec 2026 16:15 GMT+1. Live https://quorumvault-zyrelyx.vercel.app and repository https://github.com/Cryptdon80/quorumvault-zyrelyx
+
+## 25 Dec market desk
+Compact Connect at far right with theme switch. Live Kraken candlestick charts BTC ETH SOL BNB, 15m 1H 4H 1D, price change range volume, order book depth and Scout market read, auto refresh 30s.
