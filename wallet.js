@@ -82,6 +82,7 @@ function Bridge() {
   }, [address, chainId, isConnected, connector, bal]);
 
   useEffect(() => {
+    window.qvRainbowReady = true;
     window.qvOpenConnect = () => { if (openConnectModal) openConnectModal(); };
     window.qvOpenAccount = () => { if (openAccountModal) openAccountModal(); };
     window.qvOpenChain = () => { if (openChainModal) openChainModal(); };
@@ -103,8 +104,8 @@ function Bridge() {
 
 function HeaderButton() {
   return h(ConnectButton.Custom, null, ({ account, chain, openAccountModal, openChainModal, openConnectModal, mounted }) => {
-    if (!mounted) return h('button', { className: 'wallet', type: 'button' }, 'Connect');
-    if (!account) return h('button', { className: 'wallet', type: 'button', onClick: openConnectModal }, 'Connect');
+    if (!mounted) return h('button', { className: 'wallet', type: 'button' }, h('span',{className:'rkdot'}), 'Connect');
+    if (!account) return h('button', { className: 'wallet', type: 'button', onClick: openConnectModal }, h('span',{className:'rkdot'}), 'Connect');
     return h('span', { className: 'qv-connected' },
       h('button', { className: 'wallet connected qv-chainbtn', type: 'button', onClick: openChainModal, title: 'Switch network' },
         h('span', { className: 'dot' }), chain ? chain.name : 'Network'),

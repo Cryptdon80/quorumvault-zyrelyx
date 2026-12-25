@@ -48,3 +48,6 @@ Compact Connect at far right with theme switch. Live Kraken candlestick charts B
 
 ## 25 Dec agent control room
 Agents page now carries autonomy modes (Observe, Propose, Stage for signer), policy as code with seven live checks and score, an eight step agent trace from intake to reconciliation with the human signer step waiting, a kill switch that halts council run and staging, trace JSON export, and a six attack red team eval (yield spike, liquidity freeze, chain outage, prompt injection, runaway loop, signer unavailable). Engine tests now 22.
+
+## 25 Dec market and wallet fix
+Market desk now loads candles, ticker and depth independently with timeouts, Kraken primary and OKX fallback for BTC ETH SOL BNB, cached last good data, loading canvas and retry. Connect button carries the RainbowKit mark; if the RainbowKit module is still loading, a wallet picker opens immediately with detected browser wallets so connecting never dead-ends, then the full RainbowKit modal takes over once loaded.

@@ -125,6 +125,17 @@ footer{padding:52px 0 10px;color:var(--muted)}
 .pagehead{padding:26px 0 4px}
 @media(max-width:560px){.qv-chainbtn{display:none}}
 .control{margin-top:18px}.ctlgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.checkrow{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.checkrow small{color:var(--muted)}.pillok,.pillbad{font-weight:900;white-space:nowrap}.pillok{color:#16a34a}.pillbad{color:#dc2626}.tracestep{display:grid;grid-template-columns:34px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.tracestep i{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:900}.tracestep p{margin:3px 0 0;color:var(--muted);line-height:1.55}.killbtn{border:2px solid #dc2626;color:#dc2626;background:transparent;border-radius:999px;padding:12px 18px;font-weight:900}.killbtn.on{background:#dc2626;color:#fff}@media(max-width:900px){.ctlgrid{grid-template-columns:1fr}}
+
+#marketCanvas{background:linear-gradient(180deg,rgba(109,92,255,.07),rgba(20,184,166,.05));border:1px solid var(--line);border-radius:18px}
+.rkdot{width:18px;height:18px;border-radius:50%;flex:none;background:conic-gradient(#ff5f6d,#ffc371,#38ef7d,#11998e,#6d5cff,#ff5f6d);box-shadow:inset 0 0 0 3px rgba(255,255,255,.85)}
+.rkback{position:fixed;inset:0;background:rgba(8,10,40,.55);backdrop-filter:blur(6px);z-index:120;display:none;align-items:flex-end;justify-content:center;padding:14px}
+.rkback.on{display:flex}
+.rkmodal{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:26px;max-width:430px;width:100%;padding:22px;box-shadow:0 30px 80px rgba(10,10,60,.45);max-height:88vh;overflow:auto}
+.rkmodal h3{margin:0;font-size:22px}
+.rkw{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:16px;padding:14px;margin-top:10px;font-weight:800;font-size:15px}
+.rkw small{display:block;color:var(--muted);font-weight:650;margin-top:2px}
+.rkw img{width:34px;height:34px;border-radius:9px}
+@media(min-width:640px){.rkback{align-items:center}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@rainbow-me/rainbowkit@2.2.11/dist/index.css">
 <script type="importmap">
@@ -144,7 +155,7 @@ footer{padding:52px 0 10px;color:var(--muted)}
 <a class="brand" href="#/home"><span class="logo"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="15" stroke="white" stroke-width="6"/><path d="M40 40 50 50" stroke="white" stroke-width="7" stroke-linecap="round"/><circle cx="32" cy="17" r="4" fill="#ffd166"/><circle cx="17" cy="32" r="3.4" fill="white"/><circle cx="47" cy="32" r="3.4" fill="white"/></svg></span><span><b>QuorumVault</b><small>Agent treasury council</small></span></a>
 <div class="links" id="links"></div>
 <div class="navactions"><button class="iconbtn" id="themeBtn" aria-label="Switch colour theme" title="Light and dark switch"></button>
-<span id="rkHeader"><button class="wallet" type="button" onclick="window.dispatchEvent(new Event('qv:connect'))">Connect</button></span></div>
+<span id="rkHeader"><button class="wallet" type="button" onclick="openConnect()"><span class="rkdot"></span>Connect</button></span></div>
 </nav></header>
 <main id="top"><div class="wrap">
 <div class="page" data-page="home">
@@ -203,7 +214,7 @@ footer{padding:52px 0 10px;color:var(--muted)}
 <section id="web3"><h2>Web3, visible.<br>Wallet, chains, flow.</h2><p class="sub">RainbowKit wallet connection with balances, account and chain change listening, live prices, public RPC block heights, one tap network switching, and a flow map from chains through agents to your vault.</p>
 <div class="panel" style="margin-top:30px"><canvas id="flowCanvas" width="1100" height="560"></canvas></div>
 <div class="chaincards" id="chainCards"></div>
-<div class="panel" style="margin-top:18px"><h3 style="margin-top:0">Balances</h3><div id="rkBalances"><p class="qv-muted">Loading RainbowKit wallet and balances.</p></div></div>
+<div class="panel" style="margin-top:18px"><h3 style="margin-top:0">Balances</h3><div id="rkBalances"><p class="qv-muted">Loading RainbowKit wallet and balances.</p><div class="ctas"><button class="btn primary" type="button" onclick="openConnect()">Connect with RainbowKit</button></div></div></div>
 <div class="console">
 <div class="panel"><h3 style="margin-top:0">Your wallet, in real time</h3>
 <p id="walletState" style="color:var(--muted);line-height:1.62">No wallet connected yet. Connect with RainbowKit: MetaMask, Rabby, Coinbase Wallet and other wallets. Account switches and network switches update here instantly, with balances above.</p>
@@ -235,6 +246,7 @@ footer{padding:52px 0 10px;color:var(--muted)}
 </div></main>
 <footer><div class="wrap">QuorumVault for Zyrelyx Global AI Hackathon. Five agents, one quorum, one human signer.</div></footer>
 
+<div class="rkback" id="rkBack" role="dialog" aria-modal="true" aria-label="Connect wallet with RainbowKit"><div class="rkmodal"><div style="display:flex;align-items:center;gap:10px"><span class="rkdot" style="width:26px;height:26px"></span><h3>Connect wallet</h3><button class="iconbtn" id="rkClose" aria-label="Close" style="margin-left:auto;font-size:18px">×</button></div><p style="color:var(--muted);line-height:1.55" id="rkNote">RainbowKit is loading. Pick a wallet below to connect now, or wait a moment for the full RainbowKit list.</p><div id="rkList"></div><button class="rkw" id="rkRetry"><span class="rkdot"></span><span>Open RainbowKit<span><small>MetaMask, Rabby, Coinbase Wallet and more</small></span></span></button></div></div>
 <nav class="dock" aria-label="Liquid dock" id="dock"></nav>
 <div class="toast" id="toast"></div>
 <script type="module">
@@ -271,7 +283,7 @@ const savedTheme=localStorage.getItem('qv-theme');
 if(savedTheme)document.documentElement.dataset.theme=savedTheme;
 function paintTheme(){$('themeBtn').innerHTML=icon(document.documentElement.dataset.theme==='dark'?'sun':'moon')}
 paintTheme();
-$('themeBtn').onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('qv-theme',next);paintTheme();drawAll();loadMarket();toast(next==='dark'?'Dark mode on':'Light mode on')};
+$('themeBtn').onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('qv-theme',next);paintTheme();drawAll();if(window.__qvMarketReady)loadMarket();toast(next==='dark'?'Dark mode on':'Light mode on')};
 
 const AGENT_TEXT={scout:'Finds yield sleeves and ranks them by mandate fit, not headline APY alone.',risk:'Blocks plans that breach drawdown, concentration or volatility guardrails.',liquidity:'Measures how fast the treasury can exit when markets turn.',compliance:'Checks pool caps, chain spread and signer policy before routing.',executor:'Builds tranches and prepares the multisig proposal for a human.'};
 $('agentGrid').innerHTML=AGENTS.map(a=>`<article class="card"><div class="iconbox" style="color:${a.color}">${icon(a.icon)}</div><span class="vote">${a.role}</span><h3>${a.name}</h3><p>${AGENT_TEXT[a.id]}</p><small style="color:var(--muted)">Confidence <b id="conf-${a.id}">--</b></small><div class="meter"><i id="confbar-${a.id}" style="width:60%"></i></div></article>`).join('');
@@ -374,8 +386,55 @@ renderControl();
 /* Wallet layer: RainbowKit + wagmi island in wallet.js.
    This side listens for qv:wallet and keeps hero, receipt and panels in sync. */
 const wallet={account:null,chainId:null,connected:false};
-function chainName(id){const c=CHAINS.find(x=>x.id===id);return c?c.name:('Chain '+id)}
-function openConnect(){window.dispatchEvent(new Event('qv:connect'))}
+function chainName(id){const c=CHAINS.find(x=>x.id===id);return c?c.name:({56:'BNB Chain',10:'Optimism',43114:'Avalanche'}[id]||('Chain '+id))}
+const rkWallets=[];
+addEventListener('eip6963:announceProvider',e=>{if(e.detail&&!rkWallets.find(w=>w.info.uuid===e.detail.info.uuid))rkWallets.push(e.detail)});
+dispatchEvent(new Event('eip6963:requestProvider'));
+window.openConnect=openConnect;
+function openConnect(){
+ if(window.qvRainbowReady&&window.qvOpenConnect){window.qvOpenConnect();return}
+ showRkFallback();
+}
+function showRkFallback(){
+ const list=$('rkList');list.innerHTML='';
+ const items=rkWallets.length?rkWallets.map(w=>({name:w.info.name,icon:w.info.icon,provider:w.provider}))
+   :(window.ethereum?[{name:'Browser wallet',icon:'',provider:window.ethereum}]:[]);
+ if(!items.length){
+  list.innerHTML='<p style="color:var(--muted);line-height:1.55">No wallet app detected in this browser. Open QuorumVault inside MetaMask, Rabby or Coinbase Wallet browser, or install one, then tap Connect again.</p>';
+ }
+ items.forEach(w=>{
+  const b=document.createElement('button');b.className='rkw';
+  b.innerHTML=(w.icon?'<img alt="" src="'+w.icon+'">':'<span class="rkdot"></span>')+'<span>'+w.name+'<small>Connect now, balances load after</small></span>';
+  b.onclick=async()=>{
+   try{
+    b.disabled=true;b.querySelector('small').textContent='Check your wallet to approve';
+    const accts=await w.provider.request({method:'eth_requestAccounts'});
+    const addr=accts&&accts[0];if(!addr)throw new Error('no account');
+    const chainHex=await w.provider.request({method:'eth_chainId'}).catch(()=>'0x1');
+    const chainId=parseInt(chainHex,16);
+    let bal=null;try{const wei=await w.provider.request({method:'eth_getBalance',params:[addr,'latest']});bal=(Number(BigInt(wei))/1e18).toString()}catch(e){}
+    const sym={1:'ETH',8453:'ETH',42161:'ETH',137:'MATIC',56:'BNB'}[chainId]||'ETH';
+    window.qvWallet={address:addr,chainId,connected:true,connector:w.name,balance:bal,symbol:sym};
+    dispatchEvent(new CustomEvent('qv:wallet',{detail:window.qvWallet}));
+    $('rkBack').classList.remove('on');toast('Wallet connected '+short(addr));
+    const rb=$('rkBalances');
+    if(rb&&!window.qvRainbowReady)rb.innerHTML='<p class="qv-connected-line"><span class="dot"></span> <b>Connected</b> via '+w.name+' · <b>'+short(addr)+'</b> on <b>'+chainName(chainId)+'</b></p><div class="qv-balances"><div class="qv-bal"><small>'+sym+'</small><b>'+(bal?Number(bal).toFixed(5):'0')+'</b><span>Native balance</span></div></div><p class="qv-muted">Full token balances load with RainbowKit on this page.</p>';
+    if(w.provider.on){w.provider.on('accountsChanged',a=>{if(!a||!a[0])dispatchEvent(new CustomEvent('qv:wallet',{detail:{connected:false}}))});
+     w.provider.on('chainChanged',()=>location.reload())}
+   }catch(e){b.disabled=false;b.querySelector('small').textContent='Connection declined. Tap to try again'}
+  };
+  list.appendChild(b);
+ });
+ $('rkBack').classList.add('on');
+}
+$('rkClose').onclick=()=>$('rkBack').classList.remove('on');
+$('rkBack').addEventListener('click',e=>{if(e.target===$('rkBack'))$('rkBack').classList.remove('on')});
+$('rkRetry').onclick=()=>{
+ if(window.qvRainbowReady&&window.qvOpenConnect){$('rkBack').classList.remove('on');window.qvOpenConnect();return}
+ $('rkNote').textContent='RainbowKit is still loading on this connection. Connect with a wallet above now, it works the same.';
+ const sc=document.createElement('script');sc.type='module';sc.src='./wallet.js?retry='+Date.now();document.body.appendChild(sc);
+ setTimeout(()=>{if(window.qvRainbowReady&&window.qvOpenConnect){$('rkBack').classList.remove('on');window.qvOpenConnect()}},5000);
+};
 [$('heroWallet'),$('connectBtn2')].forEach(b=>b.onclick=()=>openConnect());
 window.addEventListener('qv:wallet',e=>{
  const w=e.detail||{};const was=wallet.connected;
@@ -504,7 +563,7 @@ function goPage(page){
  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===page));
  document.title='QuorumVault · '+page[0].toUpperCase()+page.slice(1);
  scrollTo({top:0,behavior:'instant'});
- drawAll();loadMarket();
+ drawAll();if(window.__qvMarketReady)loadMarket();
 }
 function routeFromHash(){
  const m=location.hash.match(/^#\/(\w+)/);
@@ -519,45 +578,108 @@ loadPrices();loadChains();
 setInterval(loadPrices,30000);setInterval(loadChains,20000);
 
 
-let mSym='ETHUSDT',mTf='1h',mTimer;
-async function loadMarket(){
- try{
-  const pair={BTCUSDT:'XBTUSD',ETHUSDT:'ETHUSD',SOLUSDT:'SOLUSD',BNBUSDT:'BNBUSD'}[mSym];
-  const mins={'15m':15,'1h':60,'4h':240,'1d':1440}[mTf];
-  const [ko,to,dep]=await Promise.all([
-   fetch(`https://api.kraken.com/0/public/OHLC?pair=${pair}&interval=${mins}`).then(r=>r.json()),
-   fetch(`https://api.kraken.com/0/public/Ticker?pair=${pair}`).then(r=>r.json()),
-   fetch(`https://api.kraken.com/0/public/Depth?pair=${pair}&count=8`).then(r=>r.json())]);
-  const k=Object.values(ko.result).find(Array.isArray).slice(-96).map(x=>[x[0]*1000,x[1],x[2],x[3],x[4]]);
-  const t=Object.values(to.result)[0],d=Object.values(dep.result)[0];
-  if(!k.length||!t||!d)throw new Error('feed');
-  drawMarket(k);
-  const last=+t.c[0],open=+t.o,ch=(last/open-1)*100;
-  $('mPrice').textContent='$'+last.toLocaleString(undefined,{maximumFractionDigits:last<10?4:2});
-  $('mChange').innerHTML=`<span class="${ch>=0?'up':'down'}">${ch>=0?'+':''}${ch.toFixed(2)}%</span>`;
-  $('mRange').textContent='$'+(+t.h[1]).toLocaleString()+' / $'+(+t.l[1]).toLocaleString();
-  $('mVol').textContent=(+t.v[1]).toLocaleString(undefined,{maximumFractionDigits:0})+' '+mSym.replace('USDT','');
-  $('marketStatus').innerHTML=`<span class="livepill">● LIVE</span> ${mSym.replace('USDT',' / USD')} · ${mTf} candles · Kraken · updated ${new Date().toLocaleTimeString()}`;
-  const max=Math.max(...d.bids.map(x=>+x[1]),...d.asks.map(x=>+x[1]),1);
-  $('depthBook').innerHTML=[...d.asks.slice().reverse().map(x=>['Ask',x,'#dc2626']),...d.bids.map(x=>['Bid',x,'#16a34a'])].map(([side,x,c])=>`<div class="depthrow"><span style="color:${c};font-weight:850">${side} $${(+x[0]).toLocaleString()}</span><b>${(+x[1]).toFixed(3)}</b><span class="depthbar"><i style="width:${Math.max(4,+x[1]/max*100)}%;background:${c}"></i></span></div>`).join('');
-  const closes=k.map(x=>+x[4]),trend=(closes.at(-1)/closes[0]-1)*100,vol=Math.max(...k.map(x=>+x[2]))/Math.min(...k.map(x=>+x[3]))-1;
-  $('marketRead').textContent=`Scout: ${mSym.replace('USDT','')} is ${trend>=0?'trending up':'cooling down'} ${Math.abs(trend).toFixed(2)}% across this window. Range volatility is ${(vol*100).toFixed(2)}%. Risk keeps the quorum strict when depth thins, Liquidity favours sleeves that can exit without moving price.`;
- }catch(e){$('marketStatus').textContent='Market feed reconnecting. Retrying automatically.'}
-}
-function drawMarket(k){
+let mSym='ETHUSDT',mTf='1h',mTimer,mSeq=0;const mCache={};
+function fetchT(url,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms||8000);
+ return fetch(url,{signal:c.signal}).then(r=>{clearTimeout(t);if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{clearTimeout(t);throw e})}
+function drawMarketLoading(msg){
  const c=$('marketCanvas'),ctx=c.getContext('2d'),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
- const hi=Math.max(...k.map(x=>+x[2])),lo=Math.min(...k.map(x=>+x[3])),pad=(hi-lo)*.08||1,min=lo-pad,max=hi+pad;
- const X=i=>54+i*(W-80)/(k.length-1),Y=v=>28+(max-v)/(max-min)*(H-90);
- ctx.strokeStyle=document.documentElement.dataset.theme==='dark'?'rgba(180,190,255,.16)':'rgba(80,90,180,.16)';ctx.fillStyle=themeInk();ctx.font='650 17px Inter,system-ui';
- for(let i=0;i<5;i++){const v=min+(max-min)*i/4,y=Y(v);ctx.beginPath();ctx.moveTo(54,y);ctx.lineTo(W-24,y);ctx.stroke();ctx.fillText('$'+v.toLocaleString(undefined,{maximumFractionDigits:0}),4,y+5)}
- const bw=Math.max(3,(W-100)/k.length*.58);
- k.forEach((x,i)=>{const o=+x[1],h=+x[2],l=+x[3],cl=+x[4],col=cl>=o?'#16a34a':'#dc2626';ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(i),Y(h));ctx.lineTo(X(i),Y(l));ctx.stroke();const y1=Y(Math.max(o,cl)),y2=Y(Math.min(o,cl));ctx.fillRect(X(i)-bw/2,y1,bw,Math.max(3,y2-y1))});
- const closes=k.map(x=>+x[4]);ctx.strokeStyle='#6d5cff';ctx.lineWidth=3;ctx.beginPath();closes.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.stroke();
- const last=closes.at(-1);ctx.fillStyle=themeInk();ctx.font='900 24px Inter,system-ui';ctx.fillText(mSym.replace('USDT','')+' $'+last.toLocaleString(),58,38);
+ ctx.strokeStyle=document.documentElement.dataset.theme==='dark'?'rgba(180,190,255,.16)':'rgba(80,90,180,.16)';ctx.lineWidth=1;
+ for(let i=1;i<5;i++){const y=H*i/5;ctx.beginPath();ctx.moveTo(24,y);ctx.lineTo(W-24,y);ctx.stroke()}
+ for(let i=1;i<7;i++){const x=W*i/7;ctx.beginPath();ctx.moveTo(x,24);ctx.lineTo(x,H-24);ctx.stroke()}
+ ctx.fillStyle=themeInk();ctx.font='900 30px Inter,system-ui';ctx.textAlign='center';
+ ctx.fillText(msg||'Loading live candles',W/2,H/2-8);
+ ctx.font='650 20px Inter,system-ui';ctx.fillText(mSym.replace('USDT',' / USD')+' · '+mTf,W/2,H/2+30);ctx.textAlign='left';
+}
+async function krakenMarket(pair,mins){
+ const [ko,to,dep]=await Promise.allSettled([
+  fetchT(`https://api.kraken.com/0/public/OHLC?pair=${pair}&interval=${mins}`),
+  fetchT(`https://api.kraken.com/0/public/Ticker?pair=${pair}`),
+  fetchT(`https://api.kraken.com/0/public/Depth?pair=${pair}&count=8`)]);
+ let candles=null,tick=null,book=null;
+ if(ko.status==='fulfilled'&&ko.value.result){const arr=Object.values(ko.value.result).find(Array.isArray);
+  if(arr&&arr.length)candles=arr.slice(-72).map(x=>[x[0]*1000,+x[1],+x[2],+x[3],+x[4]])}
+ if(to.status==='fulfilled'&&to.value.result){const t=Object.values(to.value.result)[0];
+  if(t)tick={last:+t.c[0],open:+t.o,high:+t.h[1],low:+t.l[1],vol:+t.v[1]}}
+ if(dep.status==='fulfilled'&&dep.value.result){const d=Object.values(dep.value.result)[0];
+  if(d)book={asks:d.asks.map(x=>[+x[0],+x[1]]),bids:d.bids.map(x=>[+x[0],+x[1]])}}
+ return {candles,tick,book,src:'Kraken'};
+}
+async function okxMarket(inst,bar){
+ const [co,to,bo]=await Promise.allSettled([
+  fetchT(`https://www.okx.com/api/v5/market/candles?instId=${inst}&bar=${bar}&limit=72`),
+  fetchT(`https://www.okx.com/api/v5/market/ticker?instId=${inst}`),
+  fetchT(`https://www.okx.com/api/v5/market/books?instId=${inst}&sz=8`)]);
+ let candles=null,tick=null,book=null;
+ if(co.status==='fulfilled'&&co.value.data&&co.value.data.length)
+  candles=co.value.data.slice().reverse().map(x=>[+x[0],+x[1],+x[2],+x[3],+x[4]]);
+ if(to.status==='fulfilled'&&to.value.data&&to.value.data[0]){const t=to.value.data[0];
+  tick={last:+t.last,open:+t.open24h,high:+t.high24h,low:+t.low24h,vol:+t.vol24h}}
+ if(bo.status==='fulfilled'&&bo.value.data&&bo.value.data[0]){const d=bo.value.data[0];
+  book={asks:d.asks.map(x=>[+x[0],+x[1]]),bids:d.bids.map(x=>[+x[0],+x[1]])}}
+ return {candles,tick,book,src:'OKX'};
+}
+async function loadMarket(){
+ const seq=++mSeq,sym=mSym,tf=mTf,key=sym+tf;
+ const pair={BTCUSDT:'XBTUSD',ETHUSDT:'ETHUSD',SOLUSDT:'SOLUSD',BNBUSDT:'BNBUSD'}[sym];
+ const inst=sym.replace('USDT','-USDT');
+ const mins={'15m':15,'1h':60,'4h':240,'1d':1440}[tf];
+ const bar={'15m':'15m','1h':'1H','4h':'4H','1d':'1Dutc'}[tf];
+ if(mCache[key]){renderMarket(mCache[key],sym,tf)}
+ else{drawMarketLoading('Loading '+sym.replace('USDT','')+' candles');
+  $('mPrice').textContent='Loading';$('mChange').textContent='Loading';
+  $('marketStatus').textContent='Loading live '+sym.replace('USDT',' / USD')+' candles and prices.'}
+ let data=await krakenMarket(pair,mins).catch(()=>null);
+ if(seq!==mSeq)return;
+ if(!data||!data.candles||!data.tick){
+  const alt=await okxMarket(inst,bar).catch(()=>null);
+  if(seq!==mSeq)return;
+  if(alt){data={candles:(data&&data.candles)||alt.candles,tick:(data&&data.tick)||alt.tick,
+   book:(data&&data.book)||alt.book,src:alt.candles&&!(data&&data.candles)?'OKX':(data?data.src:'OKX')}}
+ }
+ if(data&&(data.candles||data.tick)){mCache[key]=data;renderMarket(data,sym,tf)}
+ else{
+  $('marketStatus').innerHTML='Market feed reconnecting. <button class="btn" style="padding:6px 12px" onclick="loadMarket()">Retry now</button>';
+  drawMarketLoading('Feed reconnecting');
+  setTimeout(()=>{if(seq===mSeq)loadMarket()},4000);
+ }
+}
+function renderMarket(data,sym,tf){
+ const k=data.candles,t=data.tick,d=data.book;
+ if(k&&k.length)drawMarket(k,sym);
+ if(t){
+  const ch=(t.last/t.open-1)*100;
+  $('mPrice').textContent='$'+t.last.toLocaleString(undefined,{maximumFractionDigits:t.last<10?4:2});
+  $('mChange').innerHTML=`<span class="${ch>=0?'up':'down'}">${ch>=0?'+':''}${ch.toFixed(2)}%</span>`;
+  $('mRange').textContent='$'+t.high.toLocaleString()+' / $'+t.low.toLocaleString();
+  $('mVol').textContent=t.vol.toLocaleString(undefined,{maximumFractionDigits:0})+' '+sym.replace('USDT','');
+ }
+ $('marketStatus').innerHTML=`<span class="livepill">● LIVE</span> ${sym.replace('USDT',' / USD')} · ${tf} candles · ${data.src} · updated ${new Date().toLocaleTimeString()}`;
+ if(d&&d.bids.length){
+  const max=Math.max(...d.bids.map(x=>x[1]),...d.asks.map(x=>x[1]),0.0001);
+  $('depthBook').innerHTML=[...d.asks.slice().reverse().map(x=>['Ask',x,'#dc2626']),...d.bids.map(x=>['Bid',x,'#16a34a'])].map(([side,x,c])=>`<div class="depthrow"><span style="color:${c};font-weight:850">${side} $${x[0].toLocaleString()}</span><b>${x[1].toFixed(3)}</b><span class="depthbar"><i style="width:${Math.max(4,x[1]/max*100)}%;background:${c}"></i></span></div>`).join('');
+ }
+ if(k&&k.length){
+  const closes=k.map(x=>x[4]),trend=(closes.at(-1)/closes[0]-1)*100,vol=Math.max(...k.map(x=>x[2]))/Math.min(...k.map(x=>x[3]))-1;
+  $('marketRead').textContent=`Scout: ${sym.replace('USDT','')} is ${trend>=0?'trending up':'cooling down'} ${Math.abs(trend).toFixed(2)}% across this window. Range volatility is ${(vol*100).toFixed(2)}%. Risk keeps the quorum strict when depth thins, Liquidity favours sleeves that can exit without moving price.`;
+ }
+}
+function drawMarket(k,sym){
+ sym=sym||mSym;
+ const c=$('marketCanvas'),ctx=c.getContext('2d'),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
+ const hi=Math.max(...k.map(x=>x[2])),lo=Math.min(...k.map(x=>x[3])),pad=(hi-lo)*.08||1,min=lo-pad,max=hi+pad;
+ const X=i=>70+i*(W-100)/Math.max(1,k.length-1),Y=v=>44+(max-v)/(max-min)*(H-100);
+ ctx.strokeStyle=document.documentElement.dataset.theme==='dark'?'rgba(180,190,255,.16)':'rgba(80,90,180,.16)';ctx.fillStyle=themeInk();ctx.font='650 15px Inter,system-ui';
+ for(let i=0;i<5;i++){const v=min+(max-min)*i/4,y=Y(v);ctx.beginPath();ctx.moveTo(70,y);ctx.lineTo(W-24,y);ctx.stroke();ctx.fillText('$'+v.toLocaleString(undefined,{maximumFractionDigits:v<10?2:0}),2,y+5)}
+ const bw=Math.max(4,(W-110)/k.length*.6);
+ k.forEach((x,i)=>{const o=x[1],h=x[2],l=x[3],cl=x[4],col=cl>=o?'#16a34a':'#dc2626';ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(i),Y(h));ctx.lineTo(X(i),Y(l));ctx.stroke();const y1=Y(Math.max(o,cl)),y2=Y(Math.min(o,cl));ctx.fillRect(X(i)-bw/2,y1,bw,Math.max(3,y2-y1))});
+ const closes=k.map(x=>x[4]);ctx.strokeStyle='#6d5cff';ctx.lineWidth=3;ctx.beginPath();closes.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.stroke();
+ const last=closes.at(-1);ctx.fillStyle=themeInk();ctx.font='900 26px Inter,system-ui';ctx.fillText(sym.replace('USDT','')+' $'+last.toLocaleString(undefined,{maximumFractionDigits:2}),74,36);
 }
 $('assetTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;mSym=b.dataset.sym;[...$('assetTabs').children].forEach(x=>x.classList.toggle('on',x===b));loadMarket()};
 $('tfTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;mTf=b.dataset.tf;[...$('tfTabs').children].forEach(x=>x.classList.toggle('on',x===b));loadMarket()};
+window.loadMarket=loadMarket;window.__qvMarketReady=true;
+drawMarketLoading('Loading live candles');
 loadMarket();mTimer=setInterval(loadMarket,30000);
 </script>
-<script type="module" src="./wallet.js"></script>
+<script type="module" src="./wallet.js?v=rk20261225b"></script>
 </body></html>

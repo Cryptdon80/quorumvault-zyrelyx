@@ -23,3 +23,6 @@ Demo video link added in Devpost.
 
 ## 25 Dec agent control room update
 Research into multi agent treasury governance pointed at one pattern: agents propose, a deterministic policy layer disposes, humans approve irreversible steps, and every step leaves a trace. QuorumVault now shows that pattern on the Agents page. Autonomy modes Observe, Propose and Stage for signer set how far the council may go. Seven policy checks run live (quorum, sleeve cap, liquidity floor, risk band, chain cap, signer gate, kill switch) with a policy score. An eight step trace records intake, each specialist tool, policy verdict, staging, the waiting human signer step and reconciliation, exportable as JSON. A kill switch halts council run and staging in one tap while the audit trace stays readable. A red team eval runs six attacks and shows the control that contains each one. Engine covered by 22 node tests.
+
+## 25 Dec market and wallet update
+Live market desk hardened: BTC ETH SOL BNB candlesticks, last price, 24h change, range, volume and order book depth load independently with Kraken primary and OKX fallback, so one slow feed never blanks the chart. Wallet connect is visible in the header with the RainbowKit mark and opens a wallet picker instantly while RainbowKit loads, with connected address, network and balance shown across header, hero and Analyze balances.
