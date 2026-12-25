@@ -1,0 +1,6 @@
+/* Review fix late 2026-12-25: dock safe area padding, receipt note */
+body{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
+.dock{bottom:calc(14px + env(safe-area-inset-bottom))!important}
+.receipt-note{color:var(--muted);font-size:.9rem;line-height:1.6;margin:10px 0}
+.receipt-note a{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))!important}

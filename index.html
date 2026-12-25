@@ -229,7 +229,7 @@ footer{padding:52px 0 10px;color:var(--muted)}
 "@rainbow-me/rainbowkit":"https://esm.sh/@rainbow-me/rainbowkit@2.2.11?external=react,react-dom,wagmi,viem,@tanstack/react-query",
 "@rainbow-me/rainbowkit/wallets":"https://esm.sh/@rainbow-me/rainbowkit@2.2.11/wallets?external=react,react-dom,wagmi,viem,@tanstack/react-query"
 }}
-</script></head><body>
+</script><link rel="stylesheet" href="reviewfix-late.css?v=late20261225"></head><body>
 <header id="hdr"><nav class="nav" aria-label="Main">
 <a class="brand" href="#/home"><span class="logo"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="15" stroke="white" stroke-width="6"/><path d="M40 40 50 50" stroke="white" stroke-width="7" stroke-linecap="round"/><circle cx="32" cy="17" r="4" fill="#ffd166"/><circle cx="17" cy="32" r="3.4" fill="white"/><circle cx="47" cy="32" r="3.4" fill="white"/></svg></span><span><b>QuorumVault</b><small>Agent treasury council</small></span></a>
 <div class="links" id="links"></div>
@@ -244,14 +244,14 @@ footer{padding:52px 0 10px;color:var(--muted)}
 <p class="lede">Connect a real wallet, set a mandate, and watch Scout, Risk, Liquidity, Compliance and Executor debate across chains, vote with reasons, then seal a receipt your signer can sign. No silent bot moving money.</p>
 <div class="ctas"><a class="btn primary" href="#/mandate">Run the council</a><button class="btn" id="heroWallet">Connect with RainbowKit</button><a class="btn" href="#/analyze">See chains and balances</a></div>
 <div class="trustrow" aria-label="How QuorumVault decides"><span class="trust"><span data-icon="users"></span>Five specialist agents</span><span class="trust"><span data-icon="shield"></span>Policy checks before staging</span><span class="trust"><span data-icon="wallet"></span>Human signer signs</span></div>
-<div class="stats"><div class="stat"><b>5</b><span>specialist agents</span></div><div class="stat"><b>4 of 5</b><span>quorum to proceed</span></div><div class="stat"><b id="statBlock">Live</b><span>chain blocks streaming</span></div></div>
+<div class="stats"><div class="stat"><b>5</b><span>specialist agents</span></div><div class="stat"><b>4 of 5</b><span>agent quorum to proceed, human signer approves</span></div><div class="stat"><b id="statBlock">Live</b><span>chain blocks streaming</span></div></div>
 </div>
 <div class="visual" aria-label="Animated Web3 treasury visualisation">
 <canvas id="chainCanvas" width="900" height="560"></canvas>
 <div id="chips"></div>
 <div class="vrow">
 <div class="vcard"><small>Wallet</small><b id="vWallet">Not connected</b><span id="vBalance" style="color:var(--muted)">Connect to load balance and chain in real time.</span></div>
-<div class="vcard"><small>Council target</small><b id="vApy">7.4% APY</b><span id="vQuorum" style="color:var(--muted)">Quorum pending</span></div>
+<div class="vcard"><small>Council target, sample</small><b id="vApy">7.4% APY sample</b><span id="vQuorum" style="color:var(--muted)">Quorum pending</span></div>
 </div></div></div>
 
 <section id="vault" class="vault"><span class="eyebrow"><span class="dot"></span> The quorum vault</span><h2 style="font-size:clamp(32px,4vw,48px);margin-top:14px">One vault.<br>Six faces of proof.</h2><p class="sub">Every treasury decision turns through the same solid vault: five specialist agents on five faces, your signer on the sixth. Tap a face and the vault turns to it.</p>
@@ -278,7 +278,7 @@ footer{padding:52px 0 10px;color:var(--muted)}
 <div class="vaultstats">
 <div><small>Mandate</small><b id="vaultAmount">$25,000</b></div>
 <div><small>Quorum</small><b id="vaultQuorum">Pending</b></div>
-<div><small>Target</small><b id="vaultTarget">7.4% APY</b></div>
+<div><small>Target, sample</small><b id="vaultTarget">7.4% APY sample</b></div>
 <div><small>Receipt</small><b id="vaultReceipt">Sealing</b></div>
 </div>
 </div>
@@ -337,7 +337,7 @@ footer{padding:52px 0 10px;color:var(--muted)}
 
 </div>
 <div class="page" data-page="proof"><div class="pagehead"><span class="eyebrow">Proof page</span></div><section id="proof"><h2>Proof before<br>any signature.</h2><p class="sub">The receipt binds mandate, votes and weights. Sign it with your wallet, export the multisig proposal, save the mandate or share a link that restores it.</p>
-<div class="proof"><div class="receipt"><small>DECISION RECEIPT</small><h3 id="receiptId"></h3><p id="receiptBody"></p>
+<div class="proof"><div class="receipt"><small>DECISION RECEIPT</small><h3 id="receiptId"></h3><p id="receiptBody"></p><p class="receipt-note">Receipt ID is a local decision fingerprint, not an on chain transaction hash. Chain proof with explorer block links sits in <a href="#/proof">Proof</a>. APY figures are sample targets for the council model, live prices carry their own updated time.</p>
 <button class="btn" id="export">Export JSON</button><button class="btn" id="exportSafe">Multisig proposal</button><button class="btn" id="shareBtn">Copy share link</button></div>
 <div class="card"><div class="iconbox" data-icon="shield"></div><h3>Human signer gate</h3><p>Executor stages the plan. A person signs the sealed plan before funds move. Try Sign decision receipt with a connected wallet.</p>
 <label>Signer threshold</label><div class="seg" id="threshold"><button data-t="2">2 of 5</button><button data-t="3" class="on">3 of 5</button><button data-t="4">4 of 5</button></div></div>
@@ -427,7 +427,7 @@ function render(animate=true){
  const a=allocate(amount,risk,goal),votes=council(amount,risk,goal),s=stress(amount,risk,goal,shock),id=receipt(amount,risk,goal);
  const yes=votes.filter(v=>v.vote==='approve').length;
  current={id,amount,risk,goal,shock,dca,threshold,allocation:a,votes,stress:s,wallet:wallet.account||null,chainId:wallet.chainId||null};
- $('apy').textContent=a.apy+'%';$('vApy').textContent=a.apy+'% APY';
+ $('apy').textContent=a.apy+'%';$('vApy').textContent=a.apy+'% APY sample';
  $('vQuorum').textContent=`Quorum ${yes} of 5 approve. Risk ${a.riskScore}/10.`;
  $('summary').textContent=`${money(a.annual)} target yearly yield. Risk ${a.riskScore}/10. Liquidity ${a.liquidity}/100.`;
  const colors=['#6d5cff','#2f7bff','#00c2a8','#ffb86b','#ff6ec7'];let acc=0;
@@ -436,7 +436,7 @@ function render(animate=true){
  $('chainExposure').innerHTML='<h4>Chain exposure</h4>'+chainExposure(a.rows).map(c=>`<div class="row"><span><b>${c.chain}</b></span><b>${c.pct}%</b><span class="bar"><i style="width:${c.pct}%;background:var(--grad)"></i></span></div>`).join('');
  const sorted=[...a.rows].sort((x,y)=>(x[sortKey]>y[sortKey]?1:-1)*sortDir);
  $('poolBody').innerHTML=sorted.map(r=>`<tr><td><b>${r.name}</b></td><td>${r.chain}</td><td>${r.apy}%</td><td>${r.risk}/10</td><td>${r.liquidity}/100</td><td><b>${r.pct}%</b></td></tr>`).join('');
- $('quorum').textContent=`· ${yes}/5 approve`;
+ $('quorum').textContent=`· ${yes} of 5 approve, quorum is 4`;
  $('feed').innerHTML=votes.map(v=>{const ag=AGENTS.find(x=>x.id===v.agent);return`<div class="msg"><span class="avatar" style="color:${ag.color}">${icon(ag.icon)}</span><div><b>${ag.name}<span>${v.vote}</span></b><p>${v.text}</p></div></div>`}).join('');
  document.querySelectorAll('#feed .msg').forEach((m,i)=>setTimeout(()=>m.classList.add('show'),animate?i*380:0));
  const conf=confidence(a,risk);
@@ -449,8 +449,8 @@ function render(animate=true){
  $('drift').innerHTML=drift(a.rows).map(d=>`<div class="row"><span><b>${d.name}</b><br><small>Target ${d.target}% · now ${d.current}%</small></span><b>${d.delta>0?'Sell':'Buy'} ${Math.abs(d.delta)}%</b></div>`).join('');
  $('ladder').innerHTML=exitLadder(a.rows,amount).map(l=>`<div class="row"><span><b>${l.step}. ${l.name}</b><br><small>${l.chain} · liquidity ${l.liquidity}/100 · ${l.window}</small></span><b>${money(l.value)}</b></div>`).join('');
  $('receiptId').textContent=id;
- if($('vaultAmount')){$('vaultAmount').textContent=money(amount);$('vaultQuorum').textContent=yes+' of 5 approve';$('vaultTarget').textContent=a.apy+'% APY';$('vaultReceipt').textContent=id}
- $('receiptBody').textContent=`${money(amount)} · risk ${risk}/10 · ${goal} · quorum ${yes}/5 · target ${a.apy}% · signers ${threshold} of 5`;
+ if($('vaultAmount')){$('vaultAmount').textContent=money(amount);$('vaultQuorum').textContent=yes+' of 5 approve, quorum is 4';$('vaultTarget').textContent=a.apy+'% APY sample';$('vaultReceipt').textContent=id}
+ $('receiptBody').textContent=`${money(amount)} · risk ${risk}/10 · ${goal} · agents ${yes} of 5 approve, quorum is 4 · sample target ${a.apy}% APY · human signers ${threshold} of 5`;
  drawProjection(p.points);
 }
 $('goals').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;goal=b.dataset.goal;document.querySelectorAll('#goals button').forEach(x=>x.classList.toggle('on',x===b));render()});
@@ -754,9 +754,9 @@ const priceState={rows:{},source:null,updated:null,loading:false};
 $('priceRefresh').innerHTML=icon('refresh')+'Refresh';
 function priceCard(a){
  const r=priceState.rows[a.symbol];
- const pill=r&&r.change24h!==null?`<span class="changepill ${r.change24h>0?'up':r.change24h<0?'down':''}">${formatChange(r.change24h)}</span>`:'<span class="changepill">—</span>';
+ const pill=r&&r.change24h!==null?`<span class="changepill ${r.change24h>0?'up':r.change24h<0?'down':''}">${formatChange(r.change24h)}</span>`:'<span class="changepill">n/a</span>';
  const range=r&&r.high24h&&r.low24h?`<span class="pricerange">24h ${formatPrice(r.low24h)} to ${formatPrice(r.high24h)}</span>`:'<span class="pricerange">Spot reference</span>';
- return `<article class="pricecard" id="price-${a.symbol}"><div class="pricetop"><span class="coinbadge" style="background:${a.color}">${a.symbol}</span><span><b>${a.name}</b><small>${a.symbol} / USD</small></span></div><div class="pricevalue">${r?formatPrice(r.price):'—'}</div><div class="pricefoot">${pill}${range}</div></article>`;
+ return `<article class="pricecard" id="price-${a.symbol}"><div class="pricetop"><span class="coinbadge" style="background:${a.color}">${a.symbol}</span><span><b>${a.name}</b><small>${a.symbol} / USD</small></span></div><div class="pricevalue">${r?formatPrice(r.price):'n/a'}</div><div class="pricefoot">${pill}${range}</div></article>`;
 }
 function renderPrices(changed={}){
  $('priceGrid').innerHTML=PRICE_ASSETS.map(priceCard).join('');

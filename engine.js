@@ -188,11 +188,11 @@ export function parseBinancePrices(data=[]){
   return priceRow(a,num(d.lastPrice),d.priceChangePercent,d.highPrice,d.lowPrice)}).filter(Boolean);
 }
 export function formatPrice(v){
- if(!(v>0))return '—';
+ if(!(v>0))return 'n/a';
  const dp=v>=10?2:v>=1?3:4;
  return '$'+v.toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
 }
 export function formatChange(v){
- if(v===null||v===undefined||!Number.isFinite(v))return '—';
+ if(v===null||v===undefined||!Number.isFinite(v))return 'n/a';
  return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2)+'%';
 }
