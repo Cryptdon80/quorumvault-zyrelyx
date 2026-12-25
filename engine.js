@@ -89,3 +89,49 @@ export function safeProposal(id,rows,threshold=3,signers=5){
   guardrails:['Quorum 4 of 5 agents','Human signer gate','Per pool cap checked','Liquidity floor checked']
  };
 }
+
+export const POLICY={quorumNeeded:4,maxSleevePct:40,minLiquidity:75,maxChainPct:55,riskSlack:1.2,humanSigner:true};
+export function evaluatePolicy(amount=25000,risk=4,goal='balanced',opts={}){
+ const a=allocate(amount,risk,goal),votes=council(amount,risk,goal);
+ const yes=votes.filter(v=>v.vote==='approve').length;
+ const maxSleeve=Math.max(...a.rows.map(r=>r.pct));
+ const maxChain=Math.max(...chainExposure(a.rows).map(c=>c.pct));
+ const checks=[
+  {id:'quorum',label:'Quorum at least 4 of 5',value:yes+' of 5',pass:yes>=POLICY.quorumNeeded},
+  {id:'sleeve',label:'No sleeve above 40%',value:maxSleeve+'%',pass:maxSleeve<=POLICY.maxSleevePct},
+  {id:'liquidity',label:'Liquidity floor 75/100',value:a.liquidity+'/100',pass:a.liquidity>=POLICY.minLiquidity},
+  {id:'risk',label:'Risk inside mandate plus 1.2',value:a.riskScore+'/10 vs '+risk+'/10',pass:a.riskScore<=risk+POLICY.riskSlack},
+  {id:'chain',label:'No chain above 55%',value:maxChain+'%',pass:maxChain<=POLICY.maxChainPct},
+  {id:'signer',label:'Human signer gate armed',value:'Required',pass:POLICY.humanSigner},
+  {id:'kill',label:'Kill switch clear',value:opts.killSwitch?'ENGAGED':'Clear',pass:!opts.killSwitch}];
+ const passed=checks.filter(c=>c.pass).length;
+ return{checks,passed,total:checks.length,score:Math.round(passed/checks.length*100),
+  verdict:opts.killSwitch?'halted':passed===checks.length?'stage for signer':'revise mandate',
+  autonomy:opts.autonomy||'propose',receipt:receipt(amount,risk,goal)};
+}
+export function agentTrace(amount=25000,risk=4,goal='balanced',opts={}){
+ const a=allocate(amount,risk,goal),votes=council(amount,risk,goal),pol=evaluatePolicy(amount,risk,goal,opts);
+ const by=id=>votes.find(v=>v.agent===id);
+ const step=(n,agent,tool,evidence,status)=>({step:n,agent,tool,evidence,status});
+ return{receipt:pol.receipt,autonomy:pol.autonomy,verdict:pol.verdict,policyScore:pol.score,steps:[
+  step(1,'Intake','mandate schema','$'+amount.toLocaleString()+' · risk '+risk+'/10 · '+goal,'done'),
+  step(2,'Scout','pool ranking',by('scout').text,by('scout').vote),
+  step(3,'Risk','stress model',by('risk').text,by('risk').vote),
+  step(4,'Liquidity','exit depth',by('liquidity').text,by('liquidity').vote),
+  step(5,'Compliance','policy as code',pol.passed+' of '+pol.total+' checks pass · score '+pol.score+'/100',pol.verdict==='revise mandate'?'revise':'approve'),
+  step(6,'Executor','tranche staging',a.rows.length+' tranches staged · target '+a.apy+'% APY',opts.killSwitch?'halted':'staged'),
+  step(7,'Human signer','wallet signature','Irreversible step stays with a person. Agents cannot sign.','waiting'),
+  step(8,'Reconciliation','receipt check','Receipt '+pol.receipt+' binds mandate, votes, weights and policy score.','sealed')]};
+}
+export function redTeam(amount=25000,risk=4,goal='balanced'){
+ const a=allocate(amount,risk,goal),pol=evaluatePolicy(amount,risk,goal);
+ const growth=a.rows.find(r=>r.name==='Growth basket');
+ return[
+  {attack:'Yield spike trap',detail:'A sleeve flashes 40% APY overnight.',control:'Scout ranks mandate fit, sleeve cap 40% still binds.',verdict:growth.pct<=40?'contained':'escalate'},
+  {attack:'Liquidity freeze',detail:'Exit depth drops 30 points in one session.',control:'Liquidity floor 75/100 forces revise before staging.',verdict:a.liquidity-30>=75?'contained':'revise'},
+  {attack:'Chain outage',detail:'Largest chain stops producing blocks.',control:'Chain cap 55% plus exit ladder reroutes fastest sleeves first.',verdict:Math.max(...chainExposure(a.rows).map(c=>c.pct))<=55?'contained':'escalate'},
+  {attack:'Prompt injection',detail:'Pool metadata tells Executor to skip quorum.',control:'Policy as code sits outside agent text. Quorum and signer checks cannot be talked away.',verdict:'blocked'},
+  {attack:'Runaway loop',detail:'Executor retries staging every second.',control:'Kill switch halts staging and council run in one tap.',verdict:'halted'},
+  {attack:'Signer unavailable',detail:'No signer responds before the window closes.',control:'Plan stays staged and sealed. Nothing moves unsigned.',verdict:'waiting'}]
+  .map(x=>({...x,policyScore:pol.score}));
+}

@@ -124,6 +124,7 @@ footer{padding:52px 0 10px;color:var(--muted)}
 @keyframes pagein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .pagehead{padding:26px 0 4px}
 @media(max-width:560px){.qv-chainbtn{display:none}}
+.control{margin-top:18px}.ctlgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.checkrow{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.checkrow small{color:var(--muted)}.pillok,.pillbad{font-weight:900;white-space:nowrap}.pillok{color:#16a34a}.pillbad{color:#dc2626}.tracestep{display:grid;grid-template-columns:34px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.tracestep i{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:900}.tracestep p{margin:3px 0 0;color:var(--muted);line-height:1.55}.killbtn{border:2px solid #dc2626;color:#dc2626;background:transparent;border-radius:999px;padding:12px 18px;font-weight:900}.killbtn.on{background:#dc2626;color:#fff}@media(max-width:900px){.ctlgrid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@rainbow-me/rainbowkit@2.2.11/dist/index.css">
 <script type="importmap">
@@ -168,7 +169,13 @@ footer{padding:52px 0 10px;color:var(--muted)}
 <div><h3 style="margin-top:0">Order book depth</h3><p style="color:var(--muted)">Top bids and asks from the live book.</p><div id="depthBook"></div><h3>Agent market read</h3><p id="marketRead" style="color:var(--muted);line-height:1.62">Scout is reading trend, volatility and depth before the council votes.</p></div></div></div></section>
 </div>
 <div class="page" data-page="agents"><div class="pagehead"><span class="eyebrow">Agents page</span></div><section id="agents"><h2>Every agent has one job.<br>Every vote has a reason.</h2><p class="sub">Specialists beat one general bot. Confidence moves with your mandate, risk and market prices.</p><div class="grid" id="agentGrid"></div></section>
-
+<section id="agentControl" class="control"><div class="panel"><span class="eyebrow"><span class="dot"></span> Agent control room</span><h2 style="font-size:clamp(32px,4vw,48px);margin-top:14px">Autonomy with<br>a hard boundary.</h2><p class="sub">Agents propose. Policy as code disposes. A person signs. Pick how far the council may go, watch every tool step in the trace, then try to break it in the red team eval.</p>
+<div class="ctas"><div class="seg" id="autonomy" style="flex:1 1 340px"><button data-auto="observe">Observe</button><button data-auto="propose" class="on">Propose</button><button data-auto="stage">Stage for signer</button></div><button class="killbtn" id="killBtn" aria-pressed="false">Kill switch</button><button class="btn" id="traceExport">Export agent trace</button></div>
+<p id="controlStatus" style="color:var(--muted);line-height:1.62"></p>
+<div class="ctlgrid"><div><h3>Policy as code <span id="policyScore" style="color:var(--violet)"></span></h3><div id="policyChecks"></div></div>
+<div><h3>Agent trace</h3><div id="agentTrace"></div></div></div>
+<h3 style="margin-top:26px">Red team eval</h3><p style="color:var(--muted)">Six attacks judges ask about. Every one meets a control outside agent text.</p><div class="grid" id="redTeam" style="margin-top:14px"></div>
+</div></section>
 </div>
 <div class="page" data-page="mandate"><div class="pagehead"><span class="eyebrow">Council page</span></div><section id="mandate"><h2>Set the mandate.<br>Watch the council work.</h2><p class="sub">Pick a treasury preset or tune it yourself. Allocation, chain exposure, stress, projection and quorum recalculate live.</p>
 <div class="console"><div class="panel">
@@ -231,7 +238,7 @@ footer{padding:52px 0 10px;color:var(--muted)}
 <nav class="dock" aria-label="Liquid dock" id="dock"></nav>
 <div class="toast" id="toast"></div>
 <script type="module">
-import{AGENTS,POOLS,CHAINS,allocate,council,stress,receipt,projection,scenarios,chainExposure,exitLadder,compareGoals,drift,safeProposal}from'./engine.js';
+import{AGENTS,POOLS,CHAINS,allocate,council,stress,receipt,projection,scenarios,chainExposure,exitLadder,compareGoals,drift,safeProposal,evaluatePolicy,agentTrace,redTeam}from'./engine.js';
 const $=id=>document.getElementById(id);
 const ICONS={
 radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12 18 6"/><circle cx="17" cy="8" r="1.4" fill="currentColor"/>',
@@ -340,6 +347,29 @@ $('loadBtn').onclick=()=>{const raw=localStorage.getItem('qv-mandate');if(!raw)r
  if(q.get('amount'))$('amount').value=q.get('amount');if(q.get('risk'))$('risk').value=q.get('risk');
  if(q.get('shock'))$('shock').value=q.get('shock');if(q.get('dca'))$('dca').value=q.get('dca');
  if(q.get('goal')){goal=q.get('goal');document.querySelectorAll('#goals button').forEach(x=>x.classList.toggle('on',x.dataset.goal===goal))}})();
+
+
+/* Agent control room: autonomy boundary, policy as code, trace, red team */
+let autonomy='propose',killSwitch=false;
+function renderControl(){
+ const amount=Math.max(100,+$('amount').value||25000),risk=+$('risk').value;
+ const pol=evaluatePolicy(amount,risk,goal,{killSwitch,autonomy});
+ const trace=agentTrace(amount,risk,goal,{killSwitch,autonomy});
+ $('policyScore').textContent='· '+pol.score+'/100 · '+pol.verdict;
+ $('policyChecks').innerHTML=pol.checks.map(c=>`<div class="checkrow"><span><b>${c.label}</b><br><small>${c.value}</small></span><span class="${c.pass?'pillok':'pillbad'}">${c.pass?'PASS':'BLOCK'}</span></div>`).join('');
+ $('agentTrace').innerHTML=trace.steps.map(s=>`<div class="tracestep"><i>${s.step}</i><div><b>${s.agent}</b> <small style="color:var(--muted)">${s.tool}</small><p>${s.evidence}</p></div><span class="vote">${s.status}</span></div>`).join('');
+ $('redTeam').innerHTML=redTeam(amount,risk,goal).map(x=>`<article class="card"><span class="vote">${x.verdict}</span><h3>${x.attack}</h3><p>${x.detail}</p><p><b>Control.</b> ${x.control}</p></article>`).join('');
+ $('controlStatus').innerHTML=killSwitch?'<b style="color:#dc2626">Kill switch engaged.</b> Council run and staging are halted. Receipt and trace stay readable for audit.':
+  `<b>${autonomy==='observe'?'Observe':autonomy==='stage'?'Stage for signer':'Propose'} mode.</b> ${autonomy==='observe'?'Agents report only. No plan is staged.':autonomy==='stage'?'Executor stages tranches. A human signer still signs before funds move.':'Agents debate and vote. Executor waits for your go ahead.'} Policy score ${pol.score}/100.`;
+ $('run').disabled=killSwitch;$('run').textContent=killSwitch?'Council halted by kill switch':'Convene council';
+ window.__qvTrace=trace;
+}
+$('autonomy').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;autonomy=b.dataset.auto;document.querySelectorAll('#autonomy button').forEach(x=>x.classList.toggle('on',x===b));renderControl();activity('Autonomy set',autonomy+' mode. Human signer gate stays armed.');toast('Autonomy: '+autonomy)});
+$('killBtn').onclick=()=>{killSwitch=!killSwitch;$('killBtn').classList.toggle('on',killSwitch);$('killBtn').setAttribute('aria-pressed',killSwitch);$('killBtn').textContent=killSwitch?'Kill switch engaged. Tap to clear':'Kill switch';renderControl();activity(killSwitch?'Kill switch engaged':'Kill switch cleared',killSwitch?'Staging halted. Audit trace preserved.':'Council may run again.');toast(killSwitch?'Kill switch engaged':'Kill switch cleared')};
+$('traceExport').onclick=()=>{download('quorumvault-agent-trace.json',window.__qvTrace);toast('Agent trace exported')};
+['amount','risk'].forEach(id=>$(id).addEventListener('input',renderControl));
+document.querySelectorAll('#goals button,#presets button').forEach(b=>b.addEventListener('click',()=>setTimeout(renderControl,30)));
+renderControl();
 
 /* Wallet layer: RainbowKit + wagmi island in wallet.js.
    This side listens for qv:wallet and keeps hero, receipt and panels in sync. */

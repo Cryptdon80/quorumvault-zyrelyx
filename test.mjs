@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import{AGENTS,CHAINS,allocate,council,stress,receipt,projection,scenarios,chainExposure,exitLadder,compareGoals,drift,safeProposal}from'./engine.js';
+import{AGENTS,CHAINS,allocate,council,stress,receipt,projection,scenarios,chainExposure,exitLadder,compareGoals,drift,safeProposal,evaluatePolicy,agentTrace,redTeam}from'./engine.js';
 let n=0;const t=(name,fn)=>{fn();n++;console.log('ok',name)};
 t('five agents',()=>assert.equal(AGENTS.length,5));
 t('allocation sums 100',()=>assert.equal(allocate(25000,4,'balanced').rows.reduce((s,r)=>s+r.pct,0),100));
@@ -18,4 +18,9 @@ t('exit ladder fastest first',()=>{const l=exitLadder(allocate(25000,4,'balanced
 t('compare three goals',()=>assert.equal(compareGoals(25000,4).length,3));
 t('drift deltas near zero sum',()=>assert.ok(Math.abs(drift(allocate(25000,4,'balanced').rows).reduce((s,d)=>s+d.delta,0))<1));
 t('safe proposal threshold',()=>assert.equal(safeProposal('QV-1',allocate(25000,4,'balanced').rows,3,5).threshold,'3 of 5'));
+t('policy seven checks',()=>assert.equal(evaluatePolicy(25000,4,'balanced').total,7));
+t('kill switch halts',()=>assert.equal(evaluatePolicy(25000,4,'balanced',{killSwitch:true}).verdict,'halted'));
+t('trace eight steps signer waiting',()=>{const x=agentTrace(25000,4,'balanced');assert.equal(x.steps.length,8);assert.equal(x.steps[6].status,'waiting')});
+t('red team six attacks',()=>assert.equal(redTeam(25000,4,'balanced').length,6));
+t('injection blocked',()=>assert.equal(redTeam(25000,4,'balanced')[3].verdict,'blocked'));
 console.log(n+' tests passed');

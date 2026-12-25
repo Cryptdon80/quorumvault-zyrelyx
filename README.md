@@ -20,13 +20,13 @@ Then visit `http://localhost:8080`.
 node test.mjs
 ```
 
-17 tests cover allocation, council, stress, receipt, projection, scenarios, chain exposure, exit ladder, goal compare, drift and multisig proposal.
+22 tests cover allocation, council, stress, receipt, projection, scenarios, chain exposure, exit ladder, goal compare, drift and multisig proposal.
 
 ## Architecture
 
 - `engine.js` pure allocation, council, stress, receipt, projection, scenario, drift, exit ladder and proposal logic.
-- `index.html` light first design with dark switch, liquid glass bottom dock with centre convene action, new gradient quorum logo, animated chain network canvas, flow map from chains through agents to signer, live prices, public RPC block heights, pool explorer, projection chart and proof tools.
-- Wallet layer uses EIP-6963 multi wallet discovery plus injected providers in a RainbowKit style connect modal. Account and chain changes update balance, network and block in real time. Network switching, receipt signing with personal_sign and disconnect are wired. A full RainbowKit React build needs a WalletConnect project id, the modal and provider layer are structured to swap in.
+- `index.html` light first design with dark switch, liquid glass bottom dock where each item opens its own page (Home, Agents, Council centre action, Analyze, Proof) with hash routing, new gradient quorum logo, animated chain network canvas, flow map from chains through agents to signer, live prices, public RPC block heights, pool explorer, projection chart and proof tools.
+- `wallet.js` is a real RainbowKit plus wagmi wallet island (React, loaded through an import map). Header Connect opens the RainbowKit modal. Connected state shows a green dot, network, balance and short address in the header, hero card and wallet panel. The Balances panel on the Analyze page loads native balance plus USDC, USDT, DAI and wrapped ETH on Ethereum, Base, Arbitrum and Polygon in real time. Account and chain changes update everywhere. Network switching, receipt signing and disconnect run through wagmi. WalletConnect QR wallets activate when a WalletConnect project id is supplied through `window.QV_WALLETCONNECT_PROJECT_ID`, localStorage `qv-wc-project-id`, or a `?wc=` link parameter.
 - Live prices come from the DefiLlama coins API. Chain blocks and gas come from public RPC endpoints for Ethereum, Base, Arbitrum and Polygon, with automatic retry states.
 
 ## Features
@@ -37,7 +37,7 @@ Treasury presets, mandate tuning, agent confidence meters, council debate, alloc
 
 Proof today: mandate to allocation flow, five agent votes with reasons, quorum count, stress model, sealed receipt, wallet connection with real time balance and chain, receipt signing, network switching, live prices, public RPC blocks, projection, exit ladder, exports, tested engine.
 
-Next release: RainbowKit React shell with WalletConnect project id, live pool APY and depth feeds, onchain volatility streams, multisig proposal submission from the receipt, transaction simulation before signature.
+Next release: WalletConnect QR project configuration, live pool APY and depth feeds, onchain volatility streams, multisig proposal submission from the receipt, transaction simulation before signature.
 
 ## Submission
 
@@ -45,3 +45,6 @@ Zyrelyx Global AI Hackathon, deadline 31 Dec 2026 16:15 GMT+1. Live https://quor
 
 ## 25 Dec market desk
 Compact Connect at far right with theme switch. Live Kraken candlestick charts BTC ETH SOL BNB, 15m 1H 4H 1D, price change range volume, order book depth and Scout market read, auto refresh 30s.
+
+## 25 Dec agent control room
+Agents page now carries autonomy modes (Observe, Propose, Stage for signer), policy as code with seven live checks and score, an eight step agent trace from intake to reconciliation with the human signer step waiting, a kill switch that halts council run and staging, trace JSON export, and a six attack red team eval (yield spike, liquidity freeze, chain outage, prompt injection, runaway loop, signer unavailable). Engine tests now 22.
