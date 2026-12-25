@@ -1,0 +1,13 @@
+import assert from 'node:assert';
+import{AGENTS,allocate,council,stress,receipt}from'./engine.js';
+let n=0;const t=(name,fn)=>{fn();n++;console.log('ok',name)};
+t('five agents',()=>assert.equal(AGENTS.length,5));
+t('allocation sums 100',()=>assert.equal(allocate(25000,4,'balanced').rows.reduce((s,r)=>s+r.pct,0),100));
+t('values sum amount',()=>{const a=allocate(25000,4,'balanced');assert.ok(Math.abs(a.rows.reduce((s,r)=>s+r.value,0)-25000)<=5)});
+t('conservative lower risk than growth',()=>assert.ok(allocate(25000,2,'conservative').riskScore<allocate(25000,8,'growth').riskScore));
+t('council five votes',()=>assert.equal(council(25000,4,'balanced').length,5));
+t('quorum reachable',()=>assert.ok(council(25000,4,'balanced').filter(v=>v.vote==='approve').length>=4));
+t('stress remaining positive',()=>assert.ok(stress(25000,4,'balanced',60).remaining>0));
+t('receipt stable',()=>assert.equal(receipt(25000,4,'balanced'),receipt(25000,4,'balanced')));
+t('receipt changes with mandate',()=>assert.notEqual(receipt(25000,4,'balanced'),receipt(30000,4,'balanced')));
+console.log(n+' tests passed');
