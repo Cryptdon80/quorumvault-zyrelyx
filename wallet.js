@@ -1,9 +1,12 @@
 /* QuorumVault wallet island: real RainbowKit + wagmi (loaded via import map).
-   Injected wallets (MetaMask, Rabby, Coinbase Wallet browser, etc.) and
-   Coinbase Wallet connect with no extra setup. WalletConnect QR wallets
-   (MetaMask, Rainbow, WalletConnect) activate when a WalletConnect project
-   id is supplied through window.QV_WALLETCONNECT_PROJECT_ID, localStorage
-   qv-wc-project-id, or a ?wc= link parameter. */
+   Injected wallets and Coinbase Wallet connect with no extra setup.
+   WalletConnect QR wallets (MetaMask, Rainbow, WalletConnect) activate when
+   a Reown project id is set in DEFAULT_PROJECT_ID below, or supplied through
+   window.QV_WALLETCONNECT_PROJECT_ID, localStorage qv-wc-project-id, or a
+   ?wc= link parameter. Until then the connect modal in index.html routes
+   phone users through wallet app deep links plus a scan code, so connecting
+   never depends on a browser extension. */
+const DEFAULT_PROJECT_ID = '';
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
@@ -23,10 +26,12 @@ import { erc20Abi, formatUnits } from 'viem';
 
 const h = React.createElement;
 const projectId =
+  DEFAULT_PROJECT_ID ||
   window.QV_WALLETCONNECT_PROJECT_ID ||
   new URLSearchParams(location.search).get('wc') ||
   localStorage.getItem('qv-wc-project-id') || '';
 if (projectId) localStorage.setItem('qv-wc-project-id', projectId);
+window.qvWalletConnectQr = !!projectId;
 
 const walletList = projectId
   ? [metaMaskWallet, rainbowWallet, coinbaseWallet, walletConnectWallet, injectedWallet]

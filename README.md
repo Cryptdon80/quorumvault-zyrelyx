@@ -26,7 +26,7 @@ node test.mjs
 
 - `engine.js` pure allocation, council, stress, receipt, projection, scenario, drift, exit ladder and proposal logic.
 - `index.html` light first design with dark switch, liquid glass bottom dock where each item opens its own page (Home, Agents, Council centre action, Analyze, Proof) with hash routing, new gradient quorum logo, animated chain network canvas, flow map from chains through agents to signer, a rotating 3D quorum vault cube with one face per agent plus the signer, public RPC block heights, pool explorer, treasury projection and proof tools.
-- `wallet.js` is a real RainbowKit plus wagmi wallet island (React, loaded through an import map). Header Connect opens the RainbowKit modal. Connected state shows a green dot, network, balance and short address in the header, hero card and wallet panel. The Balances panel on the Analyze page loads native balance plus USDC, USDT, DAI and wrapped ETH on Ethereum, Base, Arbitrum and Polygon in real time. Account and chain changes update everywhere. Network switching, receipt signing and disconnect run through wagmi. WalletConnect QR wallets activate when a WalletConnect project id is supplied through `window.QV_WALLETCONNECT_PROJECT_ID`, localStorage `qv-wc-project-id`, or a `?wc=` link parameter.
+- `wallet.js` is a real RainbowKit plus wagmi wallet island (React, loaded through an import map). Header Connect opens the connect modal: wallet app links open QuorumVault inside MetaMask, Coinbase Wallet or Trust Wallet for approval on any phone browser, a scan code pairs a phone wallet from a computer, and RainbowKit handles browser wallets. Connected state shows a green dot, network, balance and short address in the header, hero card and wallet panel. The Balances panel on the Analyze page loads native balance plus USDC, USDT, DAI and wrapped ETH on Ethereum, Base, Arbitrum and Polygon in real time. Account and chain changes update everywhere. Network switching, receipt signing and disconnect run through wagmi. WalletConnect QR wallets run through the same RainbowKit modal with the project configuration in `wallet.js`.
 - Chain blocks and gas come from public RPC endpoints for Ethereum, Base, Arbitrum and Polygon, with automatic retry states.
 
 ## Features
@@ -37,7 +37,7 @@ Treasury presets, mandate tuning, agent confidence meters, council debate, alloc
 
 Proof today: mandate to allocation flow, five agent votes with reasons, quorum count, stress model, sealed receipt, wallet connection with real time balance and chain, receipt signing, network switching, public RPC blocks, projection, exit ladder, exports, tested engine.
 
-Next release: WalletConnect QR project configuration, approved pool integrations, multisig proposal submission from the receipt, transaction simulation before signature.
+Next release: approved pool integrations, multisig proposal submission from the receipt, transaction simulation before signature.
 
 ## Submission
 

@@ -177,6 +177,10 @@ footer{padding:52px 0 10px;color:var(--muted)}
 @media(max-width:900px){.vaultgrid{grid-template-columns:1fr}.stage{min-height:430px}.vaultstats{grid-template-columns:1fr 1fr}.scene{width:180px;height:180px}.face.front{transform:rotateY(0deg) translateZ(90px)}.face.right{transform:rotateY(90deg) translateZ(90px)}.face.back{transform:rotateY(180deg) translateZ(90px)}.face.left{transform:rotateY(-90deg) translateZ(90px)}.face.top{transform:rotateX(90deg) translateZ(90px)}.face.bottom{transform:rotateX(-90deg) translateZ(90px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="preconnect" href="https://esm.sh" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="modulepreload" href="./wallet.js?v=wc20261225">
+<script src="./qr.js" defer></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@rainbow-me/rainbowkit@2.2.11/dist/index.css">
 <script type="importmap">
 {"imports":{
@@ -312,7 +316,7 @@ footer{padding:52px 0 10px;color:var(--muted)}
 </div></main>
 <footer><div class="wrap">QuorumVault for Zyrelyx Global AI Hackathon. Five agents, one quorum, one human signer.</div></footer>
 
-<div class="rkback" id="rkBack" role="dialog" aria-modal="true" aria-label="Connect wallet with RainbowKit"><div class="rkmodal"><div style="display:flex;align-items:center;gap:10px"><span class="rkdot" style="width:26px;height:26px"></span><h3>Connect wallet</h3><button class="iconbtn" id="rkClose" aria-label="Close" style="margin-left:auto;font-size:18px">×</button></div><p style="color:var(--muted);line-height:1.55" id="rkNote">RainbowKit is loading. Pick a wallet below to connect now, or wait a moment for the full RainbowKit list.</p><div id="rkList"></div><button class="rkw" id="rkRetry"><span class="rkdot"></span><span>Open RainbowKit<span><small>MetaMask, Rabby, Coinbase Wallet and more</small></span></span></button></div></div>
+<div class="rkback" id="rkBack" role="dialog" aria-modal="true" aria-label="Connect wallet with RainbowKit"><div class="rkmodal"><div style="display:flex;align-items:center;gap:10px"><span class="rkdot" style="width:26px;height:26px"></span><h3>Connect wallet</h3><button class="iconbtn" id="rkClose" aria-label="Close" style="margin-left:auto;font-size:18px">×</button></div><p style="color:var(--muted);line-height:1.55" id="rkNote">Pick your wallet app. It opens QuorumVault inside the wallet and asks you to approve the connection. No browser extension needed.</p><div id="rkList"></div><div id="rkQr" style="display:none;text-align:center;margin-top:16px"><div id="rkQrCode" style="display:inline-block;background:#fff;padding:12px;border-radius:18px;line-height:0"></div><p style="color:var(--muted);line-height:1.55;margin:10px 4px 0">On a computer? Scan this code with your phone camera. MetaMask opens QuorumVault and asks you to approve.</p></div><button class="rkw" id="rkRetry"><span class="rkdot"></span><span>Open RainbowKit<span><small>Browser wallets, Coinbase Wallet and more</small></span></span></button></div></div>
 <nav class="dock" aria-label="Liquid dock" id="dock"></nav>
 <div class="toast" id="toast"></div>
 <script type="module">
@@ -459,16 +463,30 @@ addEventListener('eip6963:announceProvider',e=>{if(e.detail&&!rkWallets.find(w=>
 dispatchEvent(new Event('eip6963:requestProvider'));
 window.openConnect=openConnect;
 function openConnect(){
- if(window.qvRainbowReady&&window.qvOpenConnect){window.qvOpenConnect();return}
+ if(window.qvRainbowReady&&window.qvOpenConnect&&window.qvWalletConnectQr){window.qvOpenConnect();return}
  showRkFallback();
+}
+const QV_SITE='https://quorumvault-zyrelyx.vercel.app';
+function qvConnectUrl(){return QV_SITE+'/?connect=1#/analyze'}
+function qvWalletApps(){
+ const u=encodeURIComponent(qvConnectUrl());
+ return [
+  {name:'MetaMask app',sub:'Opens QuorumVault in MetaMask to approve',href:'https://metamask.app.link/dapp/quorumvault-zyrelyx.vercel.app/?connect=1'},
+  {name:'Coinbase Wallet app',sub:'Opens QuorumVault in Coinbase Wallet to approve',href:'https://go.cb-w.com/dapp?cb_url='+u},
+  {name:'Trust Wallet app',sub:'Opens QuorumVault in Trust Wallet to approve',href:'https://link.trustwallet.com/open_url?coin_id=60&url='+u},
+ ];
+}
+function showRkQr(){
+ const box=$('rkQr'),code=$('rkQrCode');if(!box||!code)return;
+ const draw=()=>{try{const qr=qrcode(0,'M');qr.addData('https://metamask.app.link/dapp/quorumvault-zyrelyx.vercel.app/?connect=1');qr.make();code.innerHTML=qr.createSvgTag({cellSize:5,margin:0,scalable:true});const svg=code.querySelector('svg');if(svg){svg.style.width='170px';svg.style.height='170px'}box.style.display='block'}catch(e){box.style.display='none'}};
+ if(window.qrcode){draw();return}
+ const sc=document.createElement('script');sc.src='./qr.js';sc.onload=draw;sc.onerror=()=>{box.style.display='none'};document.body.appendChild(sc);
 }
 function showRkFallback(){
  const list=$('rkList');list.innerHTML='';
+ $('rkNote').textContent='Pick your wallet app. It opens QuorumVault inside the wallet and asks you to approve the connection. No browser extension needed.';
  const items=rkWallets.length?rkWallets.map(w=>({name:w.info.name,icon:w.info.icon,provider:w.provider}))
    :(window.ethereum?[{name:'Browser wallet',icon:'',provider:window.ethereum}]:[]);
- if(!items.length){
-  list.innerHTML='<p style="color:var(--muted);line-height:1.55">No wallet app detected in this browser. Open QuorumVault inside MetaMask, Rabby or Coinbase Wallet browser, or install one, then tap Connect again.</p>';
- }
  items.forEach(w=>{
   const b=document.createElement('button');b.className='rkw';
   b.innerHTML=(w.icon?'<img alt="" src="'+w.icon+'">':'<span class="rkdot"></span>')+'<span>'+w.name+'<small>Connect now, balances load after</small></span>';
@@ -492,17 +510,35 @@ function showRkFallback(){
   };
   list.appendChild(b);
  });
+ qvWalletApps().forEach(a=>{
+  const b=document.createElement('a');b.className='rkw';b.href=a.href;b.rel='noopener';
+  b.style.textDecoration='none';
+  b.innerHTML='<span class="rkdot"></span><span>'+a.name+'<small>'+a.sub+'</small></span>';
+  list.appendChild(b);
+ });
+ showRkQr();
  $('rkBack').classList.add('on');
 }
 $('rkClose').onclick=()=>$('rkBack').classList.remove('on');
 $('rkBack').addEventListener('click',e=>{if(e.target===$('rkBack'))$('rkBack').classList.remove('on')});
 $('rkRetry').onclick=()=>{
  if(window.qvRainbowReady&&window.qvOpenConnect){$('rkBack').classList.remove('on');window.qvOpenConnect();return}
- $('rkNote').textContent='RainbowKit is still loading on this connection. Connect with a wallet above now, it works the same.';
- const sc=document.createElement('script');sc.type='module';sc.src='./wallet.js?retry='+Date.now();document.body.appendChild(sc);
- setTimeout(()=>{if(window.qvRainbowReady&&window.qvOpenConnect){$('rkBack').classList.remove('on');window.qvOpenConnect()}},5000);
+ $('rkNote').textContent='RainbowKit is opening. If it takes a moment on this connection, pick a wallet app above and approve there instead.';
+ const sc=document.createElement('script');sc.type='module';sc.src='./wallet.js?v=wc20261225&retry='+Date.now();document.body.appendChild(sc);
+ setTimeout(()=>{if(window.qvRainbowReady&&window.qvOpenConnect){$('rkBack').classList.remove('on');window.qvOpenConnect()}},4000);
 };
 [$('heroWallet'),$('connectBtn2')].forEach(b=>b.onclick=()=>openConnect());
+if(new URLSearchParams(location.search).get('connect')==='1'){
+ history.replaceState(null,'',location.pathname+location.hash);
+ let tries=0;const tick=()=>{
+  const w=rkWallets[0];
+  if(w||window.ethereum){
+   showRkFallback();
+   const first=$('rkList').querySelector('button.rkw');if(first)first.click();
+  }else if(++tries<10)setTimeout(tick,300);
+  else showRkFallback();
+ };setTimeout(tick,600);
+}
 window.addEventListener('qv:wallet',e=>{
  const w=e.detail||{};const was=wallet.connected;
  wallet.account=w.address||null;wallet.chainId=w.chainId||null;wallet.connected=!!w.connected;
@@ -653,5 +689,5 @@ $('agentPick').addEventListener('click',e=>{const b=e.target.closest('[data-face
  clearTimeout(vaultTimer);vaultTimer=setTimeout(()=>{cube.style.transform='';cube.classList.add('spin')},9000);
  activity('Vault face',f.name+' · '+f.role+'.');});
 </script>
-<script type="module" src="./wallet.js?v=rk20261225b"></script>
+<script type="module" src="./wallet.js?v=wc20261225"></script>
 </body></html>
