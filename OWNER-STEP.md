@@ -1,11 +1,12 @@
-# QuorumVault owner step: Reown project ID for WalletConnect relay QR
+# QuorumVault wallet QR: direct alternative, no project ID (26 Dec 2026)
 
-Wallet app links, the MetaMask scan code and RainbowKit browser wallets work in this release. The WalletConnect relay QR activates with a free Reown project ID. This step belongs to the account owner.
+No Reown account or WalletConnect project ID is needed for the phone QR flow.
 
-1. Go to cloud.reown.com and sign in.
-2. Create a project named QuorumVault.
-3. Copy the project ID. It is a public client identifier, safe to place in wallet.js.
-4. Set the project ID in wallet.js where the WalletConnect configuration reads it, redeploy to the Vercel project, then open Connect on a phone and confirm the QR option appears.
-5. Send back one confirmation: QR visible and a wallet connects through it.
+- Connect dialog (desktop): pick MetaMask, Trust or Coinbase in `direct-qr.js`; a QR is generated locally in the browser with `qr.js` (free, no relay, no account).
+- The QR encodes that wallet's deep link to `/?connect=1#/analyze`, opening QuorumVault inside the wallet app's own browser.
+- There, the injected EIP-1193 provider connects after the user approves in the wallet. A Copy direct link button is included.
+- Desktop browser wallets keep working through the injected provider / RainbowKit.
 
-No seed phrase, private key or password is needed for this step.
+Note: this is a direct deep-link QR alternative, not the WalletConnect relay protocol. A true WalletConnect `wc:` relay QR cannot run without a Reown project ID, so it is no longer required or promised.
+
+No seed phrase, private key or password is ever needed.
