@@ -22,7 +22,7 @@
   function enhance() {
     if (document.getElementById('qv-direct-qr') || typeof window.qrcode !== 'function') return;
     var anchor = Array.prototype.find.call(document.querySelectorAll('a'), function (a) {
-      return /Open in MetaMask/i.test(a.textContent || '');
+      return /MetaMask app/i.test(a.textContent || '');
     });
     if (!anchor) return;
     var box = document.createElement('div');
@@ -71,8 +71,8 @@
     box.appendChild(qr);
     box.appendChild(label);
     box.appendChild(copy);
-    var section = anchor.parentElement;
-    section.insertBefore(box, section.firstChild);
+    var section = anchor.closest('[role="dialog"]') || anchor.parentElement;
+    anchor.parentElement.insertBefore(box, anchor);
     show('MetaMask');
     /* Hide the older static single-wallet canvas so only one QR shows. */
     Array.prototype.forEach.call(section.querySelectorAll('canvas'), function (c) {
