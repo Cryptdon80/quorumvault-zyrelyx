@@ -102,3 +102,5 @@ html[data-theme="dark"] .herocube{background:linear-gradient(135deg,rgba(109,92,
 [data-theme=dark] #mandate .seg button.on{background:linear-gradient(120deg,#5240d8,#1f63d8 55%,#007a68);color:#ffffff;border:0}
 [data-theme=dark] .pillok{color:#4ade80}[data-theme=dark] .pillbad{color:#fca5a5}
 [data-theme=dark] #rehearsePayload{background:#10163a!important;color:#f7f8ff;border:1px solid rgba(185,195,255,.5)!important}
+
+html{scroll-padding-bottom:150px}body{padding-bottom:150px}main{padding-bottom:48px}
