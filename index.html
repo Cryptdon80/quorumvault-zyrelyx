@@ -229,7 +229,7 @@ footer{padding:52px 0 10px;color:var(--muted)}
 "@rainbow-me/rainbowkit":"https://esm.sh/@rainbow-me/rainbowkit@2.2.11?external=react,react-dom,wagmi,viem,@tanstack/react-query",
 "@rainbow-me/rainbowkit/wallets":"https://esm.sh/@rainbow-me/rainbowkit@2.2.11/wallets?external=react,react-dom,wagmi,viem,@tanstack/react-query"
 }}
-</script><link rel="stylesheet" href="reviewfix-late.css?v=late20261225"></head><body>
+</script><link rel="stylesheet" href="reviewfix-late.css?v=contrast20261226"></head><body>
 <header id="hdr"><nav class="nav" aria-label="Main">
 <a class="brand" href="#/home"><span class="logo"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="15" stroke="white" stroke-width="6"/><path d="M40 40 50 50" stroke="white" stroke-width="7" stroke-linecap="round"/><circle cx="32" cy="17" r="4" fill="#ffd166"/><circle cx="17" cy="32" r="3.4" fill="white"/><circle cx="47" cy="32" r="3.4" fill="white"/></svg></span><span><b>QuorumVault</b><small>Agent treasury council</small></span></a>
 <div class="links" id="links"></div>
@@ -241,6 +241,10 @@ footer{padding:52px 0 10px;color:var(--muted)}
 <div class="hero"><div>
 <span class="eyebrow"><span class="dot"></span> Live Web3 agent treasury</span>
 <h1>Five agents.<br>One treasury <em>decision.</em></h1>
+<div class="herocube">
+<button class="cube-scene" id="heroCubeBtn" type="button" aria-label="Quorum cube. Tap to name the next face"><span class="qcube" id="heroCube" style="display:block"><i>Scout</i><i>Risk</i><i>Liquidity</i><i>Policy</i><i>Executor</i><i>Signer</i></span></button>
+<div class="herocube-copy"><b id="heroCubeFace">Five agents. Sixth face: you.</b><p>Tap the solid vault to turn through Scout, Risk, Liquidity, Compliance, Executor and the human signer. <a href="#/proof">Rehearse the signature</a> before anyone signs.</p></div>
+</div>
 <p class="lede">Connect a real wallet, set a mandate, and watch Scout, Risk, Liquidity, Compliance and Executor debate across chains, vote with reasons, then seal a receipt your signer can sign. No silent bot moving money.</p>
 <div class="ctas"><a class="btn primary" href="#/mandate">Run the council</a><button class="btn" id="heroWallet">Connect with RainbowKit</button><a class="btn" href="#/analyze">See chains and balances</a></div>
 <div class="trustrow" aria-label="How QuorumVault decides"><span class="trust"><span data-icon="users"></span>Five specialist agents</span><span class="trust"><span data-icon="shield"></span>Policy checks before staging</span><span class="trust"><span data-icon="wallet"></span>Human signer signs</span></div>
@@ -337,6 +341,17 @@ footer{padding:52px 0 10px;color:var(--muted)}
 
 </div>
 <div class="page" data-page="proof"><div class="pagehead"><span class="eyebrow">Proof page</span></div><section id="proof"><h2>Proof before<br>any signature.</h2><p class="sub">The receipt binds mandate, votes and weights. Sign it with your wallet, export the multisig proposal, save the mandate or share a link that restores it.</p>
+
+<div class="panel" id="rehearsal" style="margin:26px 0">
+<span class="eyebrow">Signer rehearsal</span>
+<h3 style="font-size:27px;margin:14px 0 6px">Rehearse the signature before anyone signs.</h3>
+<p class="sub">One tap recounts the quorum, checks weights and caps against policy, anchors the seal to a live chain block, and shows the exact payload a signer signs. Move any mandate input afterwards and the seal reads stale.</p>
+<div class="ctas" style="margin-top:16px"><button class="btn" id="rehearseBtn" type="button">Run signer rehearsal</button><span class="vote" id="rehearseState">No seal yet</span></div>
+<div id="rehearseSteps" style="margin-top:18px"></div>
+<div id="rehearseChecks" style="margin-top:14px"></div>
+<p class="receipt-note" id="rehearseSeal" style="margin-top:14px">Seal appears here after the rehearsal run.</p>
+<pre id="rehearsePayload" style="white-space:pre-wrap;word-break:break-word;background:var(--soft,#f4f1ff);border:1px solid var(--line,rgba(90,70,200,.2));border-radius:16px;padding:16px;font-size:13px;line-height:1.6;overflow:auto">Signer payload preview appears here.</pre>
+</div>
 <div class="proof"><div class="receipt"><small>DECISION RECEIPT</small><h3 id="receiptId"></h3><p id="receiptBody"></p><p class="receipt-note">Receipt ID is a local decision fingerprint, not an on chain transaction hash. Chain proof with explorer block links sits in <a href="#/proof">Proof</a>. APY figures are sample targets for the council model, live prices carry their own updated time.</p>
 <button class="btn" id="export">Export JSON</button><button class="btn" id="exportSafe">Multisig proposal</button><button class="btn" id="shareBtn">Copy share link</button></div>
 <div class="card"><div class="iconbox" data-icon="shield"></div><h3>Human signer gate</h3><p>Executor stages the plan. A person signs the sealed plan before funds move. Try Sign decision receipt with a connected wallet.</p>
@@ -367,7 +382,7 @@ footer{padding:52px 0 10px;color:var(--muted)}
 <nav class="dock" aria-label="Liquid dock" id="dock"></nav>
 <div class="toast" id="toast"></div>
 <script type="module">
-import{AGENTS,POOLS,CHAINS,allocate,council,stress,receipt,projection,scenarios,chainExposure,exitLadder,compareGoals,drift,safeProposal,evaluatePolicy,agentTrace,redTeam,proofLinks,threatModel,PRICE_ASSETS,parseCoinGeckoPrices,parseKrakenPrices,parseBinancePrices,formatPrice,formatChange}from'./engine.js';
+import{AGENTS,POOLS,CHAINS,allocate,council,stress,receipt,projection,scenarios,chainExposure,exitLadder,compareGoals,drift,safeProposal,evaluatePolicy,agentTrace,redTeam,proofLinks,threatModel,PRICE_ASSETS,parseCoinGeckoPrices,parseKrakenPrices,parseBinancePrices,formatPrice,formatChange,rehearsal,verifyRehearsal}from'./engine.js';
 const $=id=>document.getElementById(id);
 const ICONS={
 radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12 18 6"/><circle cx="17" cy="8" r="1.4" fill="currentColor"/>',
@@ -627,6 +642,36 @@ function renderProofLinks(){
  <p>Public RPC endpoint<br><a href="${x.rpc}" target="_blank" rel="noopener">${x.rpcLabel}</a></p></article>`).join('');
 }
 renderProofLinks();
+
+/* Signer rehearsal seal: stale the moment the mandate moves */
+let rehearsalSeal=null;
+function paintRehearsalStale(){
+ if(!rehearsalSeal||!current)return;
+ const v=verifyRehearsal(rehearsalSeal,{amount:current.amount,risk:current.risk,goal:current.goal,threshold});
+ const el=$('rehearseState');
+ if(v.fresh){el.textContent=rehearsalSeal.ready?'Seal fresh. Ready for signer':'Seal fresh. Checks blocked';el.style.color=''}
+ else{el.textContent='Seal stale: '+v.reasons.join(', ')+'. Rehearse again';el.style.color='#dc2626'}
+}
+$('rehearseBtn').onclick=()=>{
+ const r=rehearsal(current.amount,current.risk,current.goal,{threshold,killSwitch,blockHeight:liveBlocks[1]||null,chain:'Ethereum'});
+ rehearsalSeal=r;
+ $('rehearseSteps').innerHTML=r.steps.map((s,i)=>`<div class="tracestep" style="opacity:0;transition:opacity .35s ${i*0.28}s"><i>${s.n}</i><div><b>${s.label}</b><p>${s.detail}</p></div><span class="vote">${i<4?'done':(r.ready?'ready':'blocked')}</span></div>`).join('');
+ requestAnimationFrame(()=>document.querySelectorAll('#rehearseSteps .tracestep').forEach(el=>el.style.opacity='1'));
+ $('rehearseChecks').innerHTML=r.checks.map(c=>`<div class="checkrow"><span><b>${c.label}</b><br><small>${c.value}</small></span><span class="${c.pass?'pillok':'pillbad'}">${c.pass?'PASS':'BLOCK'}</span></div>`).join('');
+ $('rehearseSeal').innerHTML='<b>'+r.seal+'</b> binds receipt '+r.receipt+', quorum '+r.quorum+' of 5, policy '+r.policyScore+'/100'+(r.blockHeight?', Ethereum block <a href="https://etherscan.io/block/'+r.blockHeight+'" target="_blank" rel="noopener">#'+r.blockHeight.toLocaleString()+' on Etherscan</a>':'')+'. Now change amount, risk, goal or threshold on the Council page and watch this seal go stale.';
+ $('rehearsePayload').textContent=r.payload;
+ paintRehearsalStale();
+ activity('Signer rehearsal sealed',r.seal+' ready for signer review.');
+ toast(r.ready?'Rehearsal seal ready':'Rehearsal blocked by a check');
+};
+['amount','risk'].forEach(id=>$(id).addEventListener('input',()=>setTimeout(paintRehearsalStale,60)));
+document.querySelectorAll('#goals button,#presets button,#threshold button').forEach(b=>b.addEventListener('click',()=>setTimeout(paintRehearsalStale,80)));
+
+/* Hero quorum cube: tap names each face, pauses off screen */
+(function(){const cube=$('heroCube'),btn=$('heroCubeBtn'),face=$('heroCubeFace');if(!cube||!btn)return;
+const names=['Scout finds yield sleeves by mandate fit.','Risk guards drawdown and concentration.','Liquidity measures exit depth.','Compliance checks policy before staging.','Executor stages tranches for signer review.','Signer: the sixth face is yours. A person signs before funds move.'];
+let i=5;btn.onclick=()=>{i=(i+1)%6;face.textContent=names[i];toast(names[i])};
+if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>cube.classList.toggle('paused',!e.isIntersecting))).observe(cube);})();
 $('threatGrid').innerHTML=threatModel().map(x=>`<article class="card"><span class="vote">${x.asset}</span><h3>${x.threat}</h3><p><b>Control.</b> ${x.control}</p><p><b>Inspect.</b> ${x.signal}.</p></article>`).join('');
 document.querySelectorAll('[data-chain]').forEach(b=>b.onclick=()=>switchChain(CHAINS.find(c=>c.id===+b.dataset.chain)));
 async function rpc(chain,method){

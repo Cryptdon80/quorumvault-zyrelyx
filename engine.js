@@ -196,3 +196,53 @@ export function formatChange(v){
  if(v===null||v===undefined||!Number.isFinite(v))return 'n/a';
  return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2)+'%';
 }
+
+
+// Signer Rehearsal: one seal binding mandate, votes, weights, policy and the
+// chain block the signer saw. Change any input after sealing and the seal
+// reads stale, so a signer never approves a plan that moved under them.
+function fnv(text){let h=2166136261;for(const c of text){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(16).toUpperCase().padStart(8,'0')}
+export function rehearsal(amount=25000,risk=4,goal='balanced',opts={}){
+ const threshold=opts.threshold||3, killSwitch=!!opts.killSwitch;
+ const blockHeight=opts.blockHeight||null, chain=opts.chain||'Ethereum';
+ const a=allocate(amount,risk,goal), votes=council(amount,risk,goal);
+ const pol=evaluatePolicy(amount,risk,goal,{killSwitch});
+ const yes=votes.filter(v=>v.vote==='approve').length;
+ const weightSum=a.rows.reduce((s,r)=>s+r.pct,0);
+ const maxSleeve=Math.max(...a.rows.map(r=>r.pct));
+ const maxChain=Math.max(...chainExposure(a.rows).map(c=>c.pct));
+ const checks=[
+  {id:'quorum',label:'Quorum recount',value:yes+' of 5 approve, quorum is 4',pass:yes>=POLICY.quorumNeeded},
+  {id:'weights',label:'Weights sum to 100',value:weightSum+'% across '+a.rows.length+' sleeves',pass:weightSum===100},
+  {id:'caps',label:'Sleeve and chain caps',value:'Top sleeve '+maxSleeve+'%, top chain '+maxChain+'%',pass:maxSleeve<=POLICY.maxSleevePct&&maxChain<=POLICY.maxChainPct},
+  {id:'policy',label:'Policy score',value:pol.score+'/100, '+pol.verdict,pass:pol.passed===pol.total},
+  {id:'threshold',label:'Signer threshold',value:threshold+' of 5 human signers',pass:threshold>=1&&threshold<=5},
+  {id:'kill',label:'Kill switch',value:killSwitch?'ENGAGED':'Clear',pass:!killSwitch}];
+ const ready=checks.every(c=>c.pass);
+ const body=JSON.stringify({amount,risk,goal,threshold,receipt:receipt(amount,risk,goal),
+  votes:votes.map(v=>[v.agent,v.vote]),rows:a.rows.map(r=>[r.name,r.pct]),policy:pol.score,blockHeight,chain});
+ const seal='QV-SEAL-'+fnv(body);
+ const payload='QuorumVault signer rehearsal '+seal+'\nReceipt '+receipt(amount,risk,goal)+
+  '\nAmount $'+Math.round(amount).toLocaleString()+' risk '+risk+'/10 goal '+goal+
+  '\nQuorum '+yes+'/5 policy '+pol.score+'/100 threshold '+threshold+'/5'+
+  '\nChain anchor '+chain+(blockHeight?' block #'+Number(blockHeight).toLocaleString():' block loading')+
+  '\nExecutor stages. Human signer approves.';
+ const steps=[
+  {n:1,label:'Mandate fingerprint',detail:'$'+Math.round(amount).toLocaleString()+' · risk '+risk+'/10 · '+goal+' · receipt '+receipt(amount,risk,goal)},
+  {n:2,label:'Quorum recount',detail:yes+' of 5 approve. '+votes.map(v=>v.agent+' '+v.vote).join(', ')+'.'},
+  {n:3,label:'Consistency checks',detail:checks.filter(c=>c.pass).length+' of '+checks.length+' pass: weights, caps, policy, threshold, kill switch.'},
+  {n:4,label:'Chain anchor',detail:chain+(blockHeight?' block #'+Number(blockHeight).toLocaleString()+' linked on the explorer below.':' block height loading from public RPC, explorer links below.')},
+  {n:5,label:ready?'Seal ready for signer':'Seal blocked',detail:ready?'Payload below is the exact text the signer signs. Move any mandate input and this seal reads stale.':'A check failed. Fix the mandate or clear the kill switch, then rehearse again.'}];
+ return {seal,ready,checks,steps,payload,receipt:receipt(amount,risk,goal),
+  inputs:{amount,risk,goal,threshold},blockHeight,chain,quorum:yes,policyScore:pol.score};
+}
+export function verifyRehearsal(sealed,current={}){
+ if(!sealed||!sealed.seal)return {fresh:false,reasons:['No rehearsal seal yet.']};
+ const reasons=[];
+ const a=sealed.inputs;
+ if(Number(current.amount)!==Number(a.amount))reasons.push('Amount changed');
+ if(Number(current.risk)!==Number(a.risk))reasons.push('Risk changed');
+ if(current.goal&&current.goal!==a.goal)reasons.push('Goal changed');
+ if(current.threshold&&Number(current.threshold)!==Number(a.threshold))reasons.push('Signer threshold changed');
+ return {fresh:reasons.length===0,reasons};
+}

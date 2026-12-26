@@ -20,7 +20,7 @@ Then visit `http://localhost:8080`.
 node test.mjs
 ```
 
-33 tests cover allocation, council, stress, receipt, projection, scenarios, chain exposure, exit ladder, goal compare, drift and multisig proposal.
+37 tests cover allocation, council, stress, receipt, projection, scenarios, chain exposure, exit ladder, goal compare, drift, multisig proposal, policy, trace, red team, proof links, threat model, live price parsing and signer rehearsal seal. Earlier line: 33 tests cover allocation, council, stress, receipt, projection, scenarios, chain exposure, exit ladder, goal compare, drift and multisig proposal.
 
 ## Architecture
 
@@ -61,3 +61,17 @@ Proof page now carries the signer rehearsal release scope (live wallet and chain
 ## 25 Dec live prices
 
 Home carries live price cards for BTC, ETH, SOL, BNB, XRP, ADA, DOGE and LINK beside the quorum vault. Each card shows spot price in USD, 24 hour change and, where the feed provides it, the 24 hour range. Prices refresh every 30 seconds with a manual refresh button, the feed name and update time stay visible, and cards keep their last values while a feed reconnects. CoinGecko is the first public feed, with Kraken then Binance as fallback. Engine covered by 33 node tests.
+
+## 26 Dec elite update: Signer Rehearsal seal
+
+Proof page now opens with Signer Rehearsal. One tap recounts the quorum, checks weights sum to 100, sleeve and chain caps, policy score, signer threshold and kill switch, anchors the seal to the live Ethereum block height with an Etherscan block link, and shows the exact payload a signer signs. The seal binds mandate, votes, weights, policy score, threshold and block height. Change amount, risk, goal or threshold after sealing and the seal reads stale with the changed fields named, so a signer never approves a plan that moved under them. Engine functions rehearsal and verifyRehearsal. Tests: 37 engine tests plus the reviewfix2 page test.
+
+Live prices stay as cards with spot, 24 hour change and range. No chart.
+Owner step for WalletConnect relay QR: create a free Reown project ID and set it in wallet.js. Wallet app links, the MetaMask scan code and RainbowKit browser wallets work in this release.
+
+3D mechanism: the hero carries a solid rotating quorum cube on the first mobile screen, one face per agent plus the human signer, ahead of the full rotating vault section. Tap the cube to name each face. Transform only animation, pauses off screen through IntersectionObserver, static angled fallback under prefers-reduced-motion. Light first design, theme switch, dock pages and live price cards preserved. No chart.
+
+
+## 26 Dec council contrast fix
+
+Council floor, agent cards, control room and rehearsal surfaces use solid light and dark backgrounds with text and icon colours at 4.5 to 1 contrast or better, verified by `node tests/contrast.test.mjs`. Signer Rehearsal seal, live prices, dock, first screen 3D cube and theme switch preserved.

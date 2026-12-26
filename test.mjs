@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import{AGENTS,CHAINS,allocate,council,stress,receipt,projection,scenarios,chainExposure,exitLadder,compareGoals,drift,safeProposal,evaluatePolicy,agentTrace,redTeam,proofLinks,threatModel,SCOPE,PRICE_ASSETS,parseCoinGeckoPrices,parseKrakenPrices,parseBinancePrices,formatPrice,formatChange}from'./engine.js';
+import{AGENTS,CHAINS,allocate,council,stress,receipt,projection,scenarios,chainExposure,exitLadder,compareGoals,drift,safeProposal,evaluatePolicy,agentTrace,redTeam,proofLinks,threatModel,SCOPE,PRICE_ASSETS,parseCoinGeckoPrices,parseKrakenPrices,parseBinancePrices,formatPrice,formatChange,rehearsal,verifyRehearsal}from'./engine.js';
 let n=0;const t=(name,fn)=>{fn();n++;console.log('ok',name)};
 t('five agents',()=>assert.equal(AGENTS.length,5));
 t('allocation sums 100',()=>assert.equal(allocate(25000,4,'balanced').rows.reduce((s,r)=>s+r.pct,0),100));
@@ -35,4 +35,9 @@ t('kraken prices parse with range',()=>{const x=parseKrakenPrices({result:{XXBTZ
 t('binance prices parse',()=>{const x=parseBinancePrices([{symbol:'SOLUSDT',lastPrice:'150.5',priceChangePercent:'3.2',highPrice:'155',lowPrice:'140'}]);assert.equal(x.length,1);assert.equal(x[0].symbol,'SOL');assert.equal(x[0].change24h,3.2)});
 t('bad price rows dropped',()=>{assert.equal(parseCoinGeckoPrices({bitcoin:{usd:0}}).length,0);assert.equal(parseKrakenPrices({result:{}}).length,0);assert.equal(parseBinancePrices('nope').length,0)});
 t('price and change formatting',()=>{assert.equal(formatPrice(49262.7),'$49,262.70');assert.equal(formatPrice(0.81203),'$0.8120');assert.equal(formatPrice(2.5),'$2.500');assert.equal(formatChange(1.234),'+1.23%');assert.equal(formatChange(-0.5),'−0.50%');assert.equal(formatChange(null),'n/a')});
+
+t('rehearsal seals quorum weights policy threshold',()=>{const r=rehearsal(25000,4,'balanced',{threshold:3,blockHeight:19000000});assert.match(r.seal,/^QV-SEAL-[0-9A-F]{8}$/);assert.equal(r.ready,true);assert.equal(r.checks.length,6);assert.ok(r.checks.every(c=>c.pass));assert.equal(r.steps.length,5);assert.match(r.payload,/Executor stages\. Human signer approves/);assert.match(r.payload,/block #19,000,000/)});
+t('rehearsal seal changes with mandate and block',()=>{const a=rehearsal(25000,4,'balanced',{blockHeight:1});assert.notEqual(a.seal,rehearsal(30000,4,'balanced',{blockHeight:1}).seal);assert.notEqual(a.seal,rehearsal(25000,4,'balanced',{blockHeight:2}).seal)});
+t('rehearsal goes stale when mandate moves',()=>{const r=rehearsal(25000,4,'balanced',{threshold:3});assert.equal(verifyRehearsal(r,{amount:25000,risk:4,goal:'balanced',threshold:3}).fresh,true);const v=verifyRehearsal(r,{amount:25000,risk:6,goal:'growth',threshold:4});assert.equal(v.fresh,false);assert.equal(v.reasons.length,3)});
+t('rehearsal blocked by kill switch',()=>{const r=rehearsal(25000,4,'balanced',{killSwitch:true});assert.equal(r.ready,false);assert.equal(r.checks.find(c=>c.id==='kill').pass,false)});
 console.log(n+' tests passed');

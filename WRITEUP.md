@@ -39,3 +39,17 @@ Proof page now carries the signer rehearsal release scope (live wallet and chain
 
 ## 25 Dec live prices update
 Home now carries live price cards for BTC, ETH, SOL, BNB, XRP, ADA, DOGE and LINK beside the quorum vault: spot price, 24 hour change, range where the feed provides it, feed name and update time, refreshed every 30 seconds from public feeds with CoinGecko first and Kraken then Binance as fallback. Cards keep their last values while a feed reconnects. Engine covered by 33 node tests.
+
+## 26 Dec update: Signer Rehearsal seal
+
+QuorumVault now rehearses the signature before anyone signs. On the Proof page, one tap recounts the quorum from the five votes, verifies weights sum to 100, checks sleeve and chain caps against policy, confirms the signer threshold and kill switch state, anchors the seal to the live Ethereum block height linked on Etherscan, and prints the exact payload the signer signs. The seal binds mandate, votes, weights, policy score, threshold and block height into one code. Move any mandate input after sealing and the seal reads stale with the changed fields named. Executor stages at every step and the human signer approves. Engine covered by 37 tests.
+
+Live: https://quorumvault-zyrelyx.vercel.app
+Repository: https://github.com/Cryptdon80/quorumvault-zyrelyx
+
+
+## 26 Dec update: council contrast fix and signature proof demo
+
+Council and agent cards now sit on solid surfaces in light and dark mode instead of translucent glass over the page gradients. Headings, body text, vote labels, confidence lines and every agent icon clear a 4.5 to 1 contrast ratio on their card, checked by an automated contrast test over both themes. The 3D quorum cube on the first screen, live price cards with no chart, the liquid dock and the light and dark switch are unchanged.
+
+Signature proof demo, run it in this order. Open Council from the dock, set amount, risk and goal, convene the council and read the five votes with quorum. Open Proof and tap Run signer rehearsal: the seal recounts quorum, verifies weights sum to 100, checks sleeve and chain caps, confirms signer threshold and kill switch state, anchors to the live Ethereum block height linked on Etherscan and prints the exact payload the signer signs. Then return to Council, move the risk slider, and open Proof again: the seal reads stale with the changed fields named. Rehearse once more for a fresh seal. Executor stages at every step and the human signer approves. Engine covered by 37 tests plus the council contrast test.
