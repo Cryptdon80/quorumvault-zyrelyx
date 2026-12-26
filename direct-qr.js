@@ -20,7 +20,7 @@
     return q.createSvgTag({ cellSize: 5, margin: 16, scalable: true });
   }
   function enhance() {
-    if (document.getElementById('qv-direct-qr') || typeof window.qrcode !== 'function') return;
+    var existing=document.getElementById('qv-direct-qr'); if(existing){var d=existing.closest('[role="dialog"]'); if(d)Array.prototype.forEach.call(d.querySelectorAll('canvas'),function(c){c.style.display='none';}); return;} if(typeof window.qrcode!=='function')return;
     var anchor = Array.prototype.find.call(document.querySelectorAll('a'), function (a) {
       return /MetaMask app/i.test(a.textContent || '');
     });
